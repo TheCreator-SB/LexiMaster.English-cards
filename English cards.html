@@ -1,0 +1,2812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>LexiMaster — Advanced English Vocabulary</title>
+
+<!-- Tailwind: تحسين اختياري عند توفر الإنترنت -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+:root{
+    --bg:#070b16;
+    --panel:#0e1527;
+    --panel2:#111b31;
+    --border:rgba(148,163,184,.16);
+    --text:#e8eefc;
+    --muted:#91a0ba;
+    --blue:#38bdf8;
+    --purple:#8b5cf6;
+    --green:#22c55e;
+    --yellow:#f59e0b;
+    --red:#ef4444;
+}
+
+*{box-sizing:border-box}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 10% 10%,rgba(56,189,248,.09),transparent 28%),
+        radial-gradient(circle at 90% 20%,rgba(139,92,246,.10),transparent 30%),
+        linear-gradient(135deg,#060913,#0b1020 45%,#080d19);
+    color:var(--text);
+    font-family:
+        "Segoe UI",
+        Tahoma,
+        Arial,
+        sans-serif;
+}
+
+button,input,select,textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.app{
+    min-height:100vh;
+    display:flex;
+}
+
+.sidebar{
+    width:260px;
+    min-height:100vh;
+    position:fixed;
+    right:0;
+    top:0;
+    bottom:0;
+    z-index:50;
+    background:rgba(8,14,28,.94);
+    backdrop-filter:blur(18px);
+    border-left:1px solid var(--border);
+    padding:22px 16px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px;
+    margin-bottom:28px;
+}
+
+.logo-icon{
+    width:46px;
+    height:46px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#38bdf8,#8b5cf6);
+    color:white;
+    font-size:22px;
+    box-shadow:0 10px 35px rgba(56,189,248,.18);
+}
+
+.logo-title{
+    font-weight:800;
+    font-size:18px;
+}
+
+.logo-sub{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:3px;
+}
+
+.nav{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.nav-btn{
+    border:1px solid transparent;
+    background:transparent;
+    color:#aebbd1;
+    border-radius:13px;
+    padding:12px 14px;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    text-align:right;
+    transition:.2s;
+}
+
+.nav-btn:hover{
+    background:rgba(255,255,255,.04);
+    color:white;
+}
+
+.nav-btn.active{
+    color:white;
+    background:linear-gradient(
+        90deg,
+        rgba(56,189,248,.13),
+        rgba(139,92,246,.13)
+    );
+    border-color:rgba(56,189,248,.17);
+}
+
+.nav-icon{
+    width:25px;
+    text-align:center;
+}
+
+.main{
+    width:calc(100% - 260px);
+    margin-right:260px;
+    min-height:100vh;
+}
+
+.topbar{
+    height:74px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 30px;
+    border-bottom:1px solid var(--border);
+    background:rgba(7,11,22,.72);
+    backdrop-filter:blur(14px);
+    position:sticky;
+    top:0;
+    z-index:30;
+}
+
+.top-title{
+    font-size:20px;
+    font-weight:800;
+}
+
+.top-sub{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:3px;
+}
+
+.container{
+    max-width:1250px;
+    margin:auto;
+    padding:30px;
+}
+
+.page{
+    display:none;
+    animation:pageIn .25s ease;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes pageIn{
+    from{opacity:0;transform:translateY(7px)}
+    to{opacity:1;transform:none}
+}
+
+.hero{
+    padding:30px;
+    border:1px solid var(--border);
+    border-radius:25px;
+    background:
+        radial-gradient(circle at 90% 20%,rgba(139,92,246,.17),transparent 35%),
+        radial-gradient(circle at 15% 80%,rgba(56,189,248,.10),transparent 35%),
+        rgba(14,21,39,.8);
+    margin-bottom:22px;
+}
+
+.hero h1{
+    margin:0;
+    font-size:clamp(27px,4vw,43px);
+    line-height:1.2;
+}
+
+.hero p{
+    color:var(--muted);
+    max-width:750px;
+    line-height:1.9;
+    margin:12px 0 0;
+}
+
+.grid{
+    display:grid;
+    gap:16px;
+}
+
+.stats-grid{
+    grid-template-columns:repeat(4,1fr);
+}
+
+.stat{
+    background:rgba(14,21,39,.78);
+    border:1px solid var(--border);
+    border-radius:19px;
+    padding:19px;
+    position:relative;
+    overflow:hidden;
+}
+
+.stat:after{
+    content:"";
+    position:absolute;
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:rgba(56,189,248,.06);
+    left:-35px;
+    bottom:-40px;
+}
+
+.stat-label{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.stat-value{
+    font-size:29px;
+    font-weight:800;
+    margin-top:8px;
+}
+
+.panel{
+    background:rgba(14,21,39,.78);
+    border:1px solid var(--border);
+    border-radius:21px;
+    padding:22px;
+}
+
+.section-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:17px;
+}
+
+.section-title h2{
+    margin:0;
+    font-size:19px;
+}
+
+.section-title p{
+    color:var(--muted);
+    margin:4px 0 0;
+    font-size:12px;
+}
+
+.study-layout{
+    max-width:880px;
+    margin:0 auto;
+}
+
+.progress-wrap{
+    margin-bottom:18px;
+}
+
+.progress-info{
+    display:flex;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:7px;
+}
+
+.progress{
+    height:7px;
+    background:#182238;
+    border-radius:99px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    background:linear-gradient(90deg,#38bdf8,#8b5cf6);
+    width:0%;
+    transition:.35s;
+}
+
+.flashcard{
+    perspective:1200px;
+    min-height:500px;
+}
+
+.card-inner{
+    position:relative;
+    width:100%;
+    min-height:500px;
+    transition:transform .65s;
+    transform-style:preserve-3d;
+}
+
+.flashcard.flipped .card-inner{
+    transform:rotateY(180deg);
+}
+
+.card-face{
+    position:absolute;
+    inset:0;
+    backface-visibility:hidden;
+    border:1px solid rgba(148,163,184,.18);
+    border-radius:28px;
+    background:
+        radial-gradient(circle at 50% 0%,rgba(56,189,248,.09),transparent 35%),
+        linear-gradient(145deg,#10192c,#0b1221);
+    box-shadow:0 25px 80px rgba(0,0,0,.28);
+    padding:45px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.card-back{
+    transform:rotateY(180deg);
+    align-items:stretch;
+    text-align:right;
+    overflow:auto;
+}
+
+.card-number{
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:15px;
+}
+
+.keyword{
+    font-size:clamp(42px,8vw,75px);
+    font-weight:900;
+    letter-spacing:-2px;
+    background:linear-gradient(90deg,#e8eefc,#7dd3fc,#c4b5fd);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.pos{
+    display:inline-flex;
+    margin-top:12px;
+    padding:6px 13px;
+    border-radius:999px;
+    background:rgba(56,189,248,.10);
+    color:#7dd3fc;
+    border:1px solid rgba(56,189,248,.15);
+    font-size:12px;
+}
+
+.card-actions{
+    display:flex;
+    gap:10px;
+    margin-top:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.btn{
+    border:1px solid var(--border);
+    background:#111a2c;
+    color:#e7edf9;
+    border-radius:12px;
+    padding:11px 16px;
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:translateY(-1px);
+    background:#18243b;
+}
+
+.btn-primary{
+    border:none;
+    color:white;
+    background:linear-gradient(135deg,#0284c7,#7c3aed);
+}
+
+.btn-green{
+    background:rgba(34,197,94,.11);
+    color:#86efac;
+    border-color:rgba(34,197,94,.18);
+}
+
+.btn-yellow{
+    background:rgba(245,158,11,.10);
+    color:#fcd34d;
+    border-color:rgba(245,158,11,.18);
+}
+
+.btn-red{
+    background:rgba(239,68,68,.10);
+    color:#fca5a5;
+    border-color:rgba(239,68,68,.18);
+}
+
+.btn-blue{
+    background:rgba(56,189,248,.10);
+    color:#7dd3fc;
+    border-color:rgba(56,189,248,.18);
+}
+
+.meaning-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px;
+    margin:12px 0 20px;
+}
+
+.meaning{
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:15px;
+    background:rgba(255,255,255,.025);
+}
+
+.meaning-number{
+    color:#7dd3fc;
+    font-size:11px;
+    margin-bottom:6px;
+}
+
+.meaning-text{
+    font-size:17px;
+    font-weight:700;
+}
+
+.example{
+    border-right:3px solid #38bdf8;
+    padding:12px 15px;
+    background:rgba(56,189,248,.045);
+    border-radius:12px;
+    line-height:1.8;
+}
+
+.example-en{
+    font-size:16px;
+    color:#dce8fa;
+}
+
+.example-ar{
+    color:#93a4bf;
+    margin-top:6px;
+    font-size:14px;
+}
+
+.rating{
+    display:none;
+    margin-top:18px;
+}
+
+.rating.show{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+.rating button{
+    padding:15px 10px;
+    border-radius:15px;
+    border:1px solid var(--border);
+    background:#111a2b;
+    color:white;
+}
+
+.rating small{
+    display:block;
+    color:var(--muted);
+    margin-top:4px;
+}
+
+.rating .hard{
+    border-color:rgba(239,68,68,.25);
+}
+
+.rating .good{
+    border-color:rgba(34,197,94,.25);
+}
+
+.rating .easy{
+    border-color:rgba(56,189,248,.25);
+}
+
+.empty{
+    text-align:center;
+    padding:70px 20px;
+    color:var(--muted);
+}
+
+.empty-icon{
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.toolbar{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+}
+
+.search{
+    flex:1;
+    min-width:220px;
+}
+
+.input,
+.select,
+.textarea{
+    width:100%;
+    border:1px solid var(--border);
+    background:#0a1120;
+    color:#e8eefc;
+    border-radius:12px;
+    padding:12px 13px;
+    outline:none;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus{
+    border-color:rgba(56,189,248,.45);
+    box-shadow:0 0 0 3px rgba(56,189,248,.06);
+}
+
+.textarea{
+    min-height:105px;
+    resize:vertical;
+}
+
+.library-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+}
+
+.word-card{
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:17px;
+    background:rgba(255,255,255,.025);
+    transition:.2s;
+}
+
+.word-card:hover{
+    transform:translateY(-2px);
+    border-color:rgba(56,189,248,.22);
+}
+
+.word-head{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:flex-start;
+}
+
+.word-name{
+    font-size:22px;
+    font-weight:800;
+}
+
+.word-pos{
+    font-size:11px;
+    color:#7dd3fc;
+    margin-top:4px;
+}
+
+.word-meanings{
+    color:#b8c5da;
+    font-size:13px;
+    line-height:1.8;
+    margin:14px 0;
+}
+
+.word-status{
+    font-size:11px;
+    color:var(--muted);
+}
+
+.word-actions{
+    display:flex;
+    gap:7px;
+    margin-top:13px;
+}
+
+.small-btn{
+    flex:1;
+    border:1px solid var(--border);
+    background:#111a2b;
+    color:white;
+    border-radius:9px;
+    padding:8px;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.68);
+    backdrop-filter:blur(8px);
+    z-index:100;
+    padding:20px;
+    overflow:auto;
+}
+
+.modal.show{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.modal-box{
+    width:min(760px,100%);
+    background:#0d1526;
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:23px;
+    box-shadow:0 30px 100px rgba(0,0,0,.5);
+}
+
+.modal-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.modal-header h2{
+    margin:0;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.form-group{
+    margin-bottom:14px;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+.form-label{
+    display:block;
+    font-size:12px;
+    color:#9cabc1;
+    margin-bottom:7px;
+}
+
+.modal-footer{
+    display:flex;
+    justify-content:flex-start;
+    gap:10px;
+    margin-top:18px;
+}
+
+.close{
+    border:none;
+    background:rgba(255,255,255,.05);
+    color:#cbd5e1;
+    width:36px;
+    height:36px;
+    border-radius:10px;
+}
+
+.toast{
+    position:fixed;
+    bottom:22px;
+    left:22px;
+    z-index:200;
+    background:#111b2f;
+    border:1px solid var(--border);
+    color:white;
+    padding:12px 17px;
+    border-radius:13px;
+    box-shadow:0 15px 50px rgba(0,0,0,.35);
+    transform:translateY(100px);
+    opacity:0;
+    transition:.3s;
+}
+
+.toast.show{
+    transform:translateY(0);
+    opacity:1;
+}
+
+.mobile-menu{
+    display:none;
+}
+
+.session-note{
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    margin-top:13px;
+}
+
+.today-list{
+    display:grid;
+    gap:8px;
+}
+
+.today-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px;
+    border-radius:12px;
+    background:rgba(255,255,255,.025);
+    border:1px solid var(--border);
+}
+
+.badge{
+    padding:4px 8px;
+    border-radius:999px;
+    font-size:10px;
+}
+
+.badge-due{
+    background:rgba(239,68,68,.10);
+    color:#fca5a5;
+}
+
+.badge-new{
+    background:rgba(56,189,248,.10);
+    color:#7dd3fc;
+}
+
+.settings-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.danger-zone{
+    border-color:rgba(239,68,68,.2);
+}
+
+@media(max-width:1000px){
+    .stats-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .library-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:760px){
+    .sidebar{
+        transform:translateX(100%);
+        transition:.3s;
+    }
+
+    .sidebar.open{
+        transform:translateX(0);
+    }
+
+    .main{
+        width:100%;
+        margin-right:0;
+    }
+
+    .mobile-menu{
+        display:block;
+        border:1px solid var(--border);
+        background:#111a2c;
+        color:white;
+        border-radius:10px;
+        width:40px;
+        height:40px;
+    }
+
+    .topbar{
+        padding:0 16px;
+    }
+
+    .container{
+        padding:17px;
+    }
+
+    .hero{
+        padding:22px;
+    }
+
+    .stats-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .library-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+
+    .card-face{
+        padding:27px 19px;
+    }
+
+    .flashcard,
+    .card-inner{
+        min-height:530px;
+    }
+
+    .meaning-grid{
+        grid-template-columns:1fr;
+    }
+
+    .settings-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:450px){
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .rating.show{
+        grid-template-columns:1fr;
+    }
+
+    .keyword{
+        font-size:43px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- ========================= SIDEBAR ========================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">L</div>
+        <div>
+            <div class="logo-title">LexiMaster</div>
+            <div class="logo-sub">Advanced Vocabulary</div>
+        </div>
+    </div>
+
+    <nav class="nav">
+
+        <button class="nav-btn active" data-page="dashboard">
+            <span class="nav-icon">⌂</span>
+            <span>لوحة التحكم</span>
+        </button>
+
+        <button class="nav-btn" data-page="study">
+            <span class="nav-icon">◈</span>
+            <span>جلسة المراجعة</span>
+        </button>
+
+        <button class="nav-btn" data-page="library">
+            <span class="nav-icon">▤</span>
+            <span>مكتبة الكلمات</span>
+        </button>
+
+        <button class="nav-btn" data-page="settings">
+            <span class="nav-icon">⚙</span>
+            <span>الإعدادات والبيانات</span>
+        </button>
+
+    </nav>
+
+</aside>
+
+<!-- ========================= MAIN ========================= -->
+
+<main class="main">
+
+<header class="topbar">
+
+    <div style="display:flex;align-items:center;gap:12px">
+
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+
+        <div>
+            <div class="top-title" id="pageTitle">لوحة التحكم</div>
+            <div class="top-sub">تعلم المفردات بالتكرار المتباعد والاسترجاع النشط</div>
+        </div>
+
+    </div>
+
+    <button class="btn btn-primary" id="quickAdd">
+        ＋ إضافة كلمة
+    </button>
+
+</header>
+
+<div class="container">
+
+<!-- ========================= DASHBOARD ========================= -->
+
+<section class="page active" id="dashboard">
+
+    <div class="hero">
+
+        <h1>وسّع حصيلتك الإنجليزية.</h1>
+
+        <p>
+            نظام محلي متكامل لتعلّم الكلمات من المستوى المتوسط إلى المتقدم.
+            راجع الكلمات المستحقة، اختبر ذاكرتك، ثم دع النظام يحدد موعد المراجعة القادمة تلقائياً.
+        </p>
+
+        <div class="card-actions" style="justify-content:flex-start;margin-top:22px">
+
+            <button class="btn btn-primary" id="startStudy">
+                ▶ ابدأ المراجعة
+            </button>
+
+            <button class="btn btn-blue" id="dashboardAdd">
+                ＋ أضف كلمة
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="grid stats-grid">
+
+        <div class="stat">
+            <div class="stat-label">إجمالي البطاقات</div>
+            <div class="stat-value" id="statTotal">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">مستحقة اليوم</div>
+            <div class="stat-value" id="statDue">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">تم إتقانها</div>
+            <div class="stat-value" id="statMastered">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">معدل التقدم</div>
+            <div class="stat-value" id="statProgress">0%</div>
+        </div>
+
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="grid" style="grid-template-columns:1.3fr .7fr">
+
+        <div class="panel">
+
+            <div class="section-title">
+                <div>
+                    <h2>مراجعات اليوم</h2>
+                    <p>الكلمات التي حان موعد مراجعتها</p>
+                </div>
+            </div>
+
+            <div class="today-list" id="todayList"></div>
+
+        </div>
+
+        <div class="panel">
+
+            <div class="section-title">
+                <div>
+                    <h2>نظام الجدولة</h2>
+                    <p>مواعيد المراجعة</p>
+                </div>
+            </div>
+
+            <div style="line-height:2;color:#aebbd1;font-size:13px">
+
+                <div>🔴 <strong>صعب</strong> — بعد يوم واحد</div>
+                <div>🟢 <strong>جيد</strong> — بعد 3 أيام</div>
+                <div>🔵 <strong>سهل جداً</strong> — بعد 5 أيام</div>
+
+                <hr style="border:0;border-top:1px solid var(--border);margin:17px 0">
+
+                <div>
+                    يتم تخزين جميع البيانات محلياً في المتصفح.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================= STUDY ========================= -->
+
+<section class="page" id="study">
+
+    <div class="study-layout">
+
+        <div class="progress-wrap">
+
+            <div class="progress-info">
+                <span id="studyProgressText">0 / 0</span>
+                <span id="studyDueText">0 مستحقة</span>
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar" id="studyProgressBar"></div>
+            </div>
+
+        </div>
+
+        <div id="studyCardContainer"></div>
+
+        <div class="session-note" id="sessionNote">
+            اقلب البطاقة أولاً ثم قيّم مدى سهولة تذكّر الكلمة.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================= LIBRARY ========================= -->
+
+<section class="page" id="library">
+
+    <div class="panel">
+
+        <div class="section-title">
+
+            <div>
+                <h2>مكتبة المفردات</h2>
+                <p>ابحث، عدّل أو احذف أي بطاقة</p>
+            </div>
+
+            <button class="btn btn-primary" id="libraryAdd">
+                ＋ بطاقة جديدة
+            </button>
+
+        </div>
+
+        <div class="toolbar">
+
+            <div class="search">
+                <input
+                    class="input"
+                    id="searchInput"
+                    placeholder="ابحث عن كلمة أو ترجمة..."
+                >
+            </div>
+
+            <select class="select" id="posFilter" style="max-width:190px">
+                <option value="all">كل الأنواع</option>
+                <option value="Verb">Verb</option>
+                <option value="Noun">Noun</option>
+                <option value="Adjective">Adjective</option>
+                <option value="Adverb">Adverb</option>
+                <option value="Preposition">Preposition</option>
+                <option value="Conjunction">Conjunction</option>
+                <option value="Phrase">Phrase</option>
+            </select>
+
+        </div>
+
+        <div class="library-grid" id="libraryGrid"></div>
+
+    </div>
+
+</section>
+
+<!-- ========================= SETTINGS ========================= -->
+
+<section class="page" id="settings">
+
+    <div class="settings-grid">
+
+        <div class="panel">
+
+            <div class="section-title">
+                <div>
+                    <h2>البيانات</h2>
+                    <p>إدارة قاعدة البيانات المحلية</p>
+                </div>
+            </div>
+
+            <div class="card-actions" style="justify-content:flex-start">
+
+                <button class="btn btn-blue" id="exportData">
+                    ⬇ تصدير البيانات
+                </button>
+
+                <button class="btn btn-green" id="importDataBtn">
+                    ⬆ استيراد البيانات
+                </button>
+
+                <input
+                    type="file"
+                    id="importData"
+                    accept=".json"
+                    style="display:none"
+                >
+
+            </div>
+
+        </div>
+
+        <div class="panel danger-zone">
+
+            <div class="section-title">
+                <div>
+                    <h2>منطقة الخطر</h2>
+                    <p>هذه العمليات لا يمكن التراجع عنها بسهولة</p>
+                </div>
+            </div>
+
+            <button class="btn btn-red" id="resetProgress">
+                إعادة ضبط التقدم
+            </button>
+
+            <button class="btn btn-red" id="restoreDefaults">
+                استعادة قاعدة الكلمات الأصلية
+            </button>
+
+        </div>
+
+    </div>
+
+    <div style="height:15px"></div>
+
+    <div class="panel">
+
+        <div class="section-title">
+            <div>
+                <h2>معلومات التطبيق</h2>
+                <p>LexiMaster Offline</p>
+            </div>
+        </div>
+
+        <div style="line-height:2;color:#9eabc0;font-size:13px">
+
+            <div>✓ LocalStorage</div>
+            <div>✓ Web Speech API</div>
+            <div>✓ Spaced Repetition</div>
+            <div>✓ Active Recall</div>
+            <div>✓ CRUD</div>
+            <div>✓ Offline-first</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+</main>
+</div>
+
+<!-- ========================= MODAL ========================= -->
+
+<div class="modal" id="wordModal">
+
+<div class="modal-box">
+
+    <div class="modal-header">
+
+        <h2 id="modalTitle">إضافة بطاقة جديدة</h2>
+
+        <button class="close" id="closeModal">×</button>
+
+    </div>
+
+    <form id="wordForm">
+
+        <input type="hidden" id="editId">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label class="form-label">الكلمة الإنجليزية</label>
+
+                <input
+                    class="input"
+                    id="word"
+                    required
+                    placeholder="مثال: mitigate"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">نوع الكلمة</label>
+
+                <select class="select" id="pos" required>
+
+                    <option value="Verb">Verb</option>
+                    <option value="Noun">Noun</option>
+                    <option value="Adjective">Adjective</option>
+                    <option value="Adverb">Adverb</option>
+                    <option value="Preposition">Preposition</option>
+                    <option value="Conjunction">Conjunction</option>
+                    <option value="Phrase">Phrase</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">المعنى الأول</label>
+
+                <input
+                    class="input"
+                    id="meaning1"
+                    required
+                    placeholder="المعنى الأول"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">المعنى الثاني</label>
+
+                <input
+                    class="input"
+                    id="meaning2"
+                    required
+                    placeholder="المعنى الثاني"
+                >
+
+            </div>
+
+            <div class="form-group full">
+
+                <label class="form-label">المثال باللغة الإنجليزية</label>
+
+                <textarea
+                    class="textarea"
+                    id="example"
+                    required
+                    placeholder="Write an English example..."
+                ></textarea>
+
+            </div>
+
+            <div class="form-group full">
+
+                <label class="form-label">ترجمة المثال بالعربية</label>
+
+                <textarea
+                    class="textarea"
+                    id="exampleAr"
+                    required
+                    placeholder="اكتب ترجمة المثال..."
+                ></textarea>
+
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button type="submit" class="btn btn-primary">
+                حفظ البطاقة
+            </button>
+
+            <button type="button" class="btn" id="cancelModal">
+                إلغاء
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   LEXIMASTER
+   OFFLINE-FIRST VOCABULARY APPLICATION
+   ============================================================ */
+
+const STORAGE_KEY = "leximaster_database_v1";
+const PROGRESS_KEY = "leximaster_progress_v1";
+
+const $ = selector => document.querySelector(selector);
+
+const todayISO = () => {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth()+1).padStart(2,"0");
+    const day = String(d.getDate()).padStart(2,"0");
+    return `${y}-${m}-${day}`;
+};
+
+const addDays = (dateString, days) => {
+    const d = new Date(dateString + "T00:00:00");
+    d.setDate(d.getDate() + days);
+    const y = d.getFullYear();
+    const m = String(d.getMonth()+1).padStart(2,"0");
+    const day = String(d.getDate()).padStart(2,"0");
+    return `${y}-${m}-${day}`;
+};
+
+const uid = () =>
+    "w_" +
+    Date.now().toString(36) +
+    Math.random().toString(36).slice(2,8);
+
+function escapeHTML(value){
+    return String(value ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+}
+
+/* ============================================================
+   INITIAL DATABASE — 100 ADVANCED/MEDIUM WORDS
+   ============================================================ */
+
+const INITIAL_WORDS = [
+
+{word:"mitigate",pos:"Verb",meaning1:"يخفف / يقلل من حدة شيء",meaning2:"يحد من الضرر أو الخطر",example:"The company introduced new measures to mitigate the risks of data breaches.",exampleAr:"أدخلت الشركة إجراءات جديدة للحد من مخاطر اختراقات البيانات."},
+
+{word:"compelling",pos:"Adjective",meaning1:"مقنع بقوة",meaning2:"جذاب ويصعب تجاهله",example:"She presented a compelling argument for changing the current system.",exampleAr:"قدمت حجة مقنعة بقوة لتغيير النظام الحالي."},
+
+{word:"subtle",pos:"Adjective",meaning1:"دقيق وغير واضح مباشرة",meaning2:"خفيف يصعب ملاحظته",example:"There was a subtle difference between the two versions of the report.",exampleAr:"كان هناك اختلاف دقيق بين نسختي التقرير."},
+
+{word:"scrutinize",pos:"Verb",meaning1:"يفحص بدقة",meaning2:"يدقق في التفاصيل بعناية",example:"Security experts scrutinized the application's source code.",exampleAr:"دقق خبراء الأمن في الشيفرة المصدرية للتطبيق."},
+
+{word:"resilient",pos:"Adjective",meaning1:"مرن وقادر على التعافي",meaning2:"مقاوم للضغوط أو الصدمات",example:"The system was designed to remain resilient under heavy traffic.",exampleAr:"صُمم النظام ليظل قادراً على الصمود تحت ضغط حركة المرور المرتفعة."},
+
+{word:"ambiguous",pos:"Adjective",meaning1:"غامض",meaning2:"قابل لأكثر من تفسير",example:"The instructions were too ambiguous for the developers to implement correctly.",exampleAr:"كانت التعليمات غامضة جداً بحيث تعذر على المطورين تنفيذها بشكل صحيح."},
+
+{word:"coherent",pos:"Adjective",meaning1:"مترابط",meaning2:"واضح ومنطقي",example:"Her explanation was coherent despite the complexity of the topic.",exampleAr:"كان شرحها مترابطاً رغم تعقيد الموضوع."},
+
+{word:"undermine",pos:"Verb",meaning1:"يقوض",meaning2:"يضعف تدريجياً",example:"Constant interruptions can undermine the effectiveness of a meeting.",exampleAr:"يمكن للمقاطعات المستمرة أن تقوض فعالية الاجتماع."},
+
+{word:"contemplate",pos:"Verb",meaning1:"يتأمل",meaning2:"يفكر بجدية في أمر",example:"The team is contemplating several alternatives before making a decision.",exampleAr:"يفكر الفريق بجدية في عدة بدائل قبل اتخاذ القرار."},
+
+{word:"plausible",pos:"Adjective",meaning1:"معقول",meaning2:"يبدو صحيحاً أو محتملاً",example:"The researcher offered a plausible explanation for the unexpected result.",exampleAr:"قدم الباحث تفسيراً معقولاً للنتيجة غير المتوقعة."},
+
+{word:"inevitable",pos:"Adjective",meaning1:"حتمي",meaning2:"لا يمكن تجنبه",example:"Some level of change is inevitable as technology evolves.",exampleAr:"بعض التغيير حتمي مع تطور التكنولوجيا."},
+
+{word:"substantiate",pos:"Verb",meaning1:"يثبت",meaning2:"يدعم بادلة",example:"The journalist could not substantiate the claim with reliable evidence.",exampleAr:"لم يستطع الصحفي إثبات الادعاء بأدلة موثوقة."},
+
+{word:"convey",pos:"Verb",meaning1:"ينقل فكرة أو معنى",meaning2:"يوصل رسالة أو شعوراً",example:"The diagram clearly conveys how the network operates.",exampleAr:"يوضح الرسم بجلاء كيفية عمل الشبكة."},
+
+{word:"pervasive",pos:"Adjective",meaning1:"واسع الانتشار",meaning2:"موجود في أماكن كثيرة",example:"The pervasive use of smartphones has changed social interaction.",exampleAr:"غيّر الاستخدام الواسع للهواتف الذكية التفاعل الاجتماعي."},
+
+{word:"intricate",pos:"Adjective",meaning1:"معقد",meaning2:"يتكون من تفاصيل مترابطة كثيرة",example:"The application contains an intricate authentication mechanism.",exampleAr:"يحتوي التطبيق على آلية مصادقة معقدة."},
+
+{word:"robust",pos:"Adjective",meaning1:"قوي وموثوق",meaning2:"قادر على تحمل الظروف الصعبة",example:"We need a robust solution that can handle unexpected failures.",exampleAr:"نحتاج إلى حل قوي يستطيع التعامل مع الأعطال غير المتوقعة."},
+
+{word:"feasible",pos:"Adjective",meaning1:"قابل للتنفيذ",meaning2:"ممكن عملياً",example:"The engineers confirmed that the proposed design was technically feasible.",exampleAr:"أكد المهندسون أن التصميم المقترح قابل للتنفيذ تقنياً."},
+
+{word:"allocate",pos:"Verb",meaning1:"يخصص",meaning2:"يوزع الموارد لغرض معين",example:"The manager decided to allocate more resources to cybersecurity.",exampleAr:"قرر المدير تخصيص المزيد من الموارد للأمن السيبراني."},
+
+{word:"discrepancy",pos:"Noun",meaning1:"تباين",meaning2:"اختلاف غير متوقع بين شيئين",example:"The auditor noticed a discrepancy between the records and the actual figures.",exampleAr:"لاحظ المدقق اختلافاً بين السجلات والأرقام الفعلية."},
+
+{word:"consecutive",pos:"Adjective",meaning1:"متتالٍ",meaning2:"يأتي واحداً بعد الآخر",example:"He completed the course for five consecutive weeks.",exampleAr:"أكمل الدورة لمدة خمسة أسابيع متتالية."},
+
+{word:"enhance",pos:"Verb",meaning1:"يحسن",meaning2:"يزيد الجودة أو الفعالية",example:"The update significantly enhanced the application's performance.",exampleAr:"حسّن التحديث أداء التطبيق بشكل ملحوظ."},
+
+{word:"retain",pos:"Verb",meaning1:"يحتفظ",meaning2:"يبقي شيئاً في الذاكرة أو الملكية",example:"The application allows users to retain their preferences locally.",exampleAr:"يسمح التطبيق للمستخدمين بالاحتفاظ بتفضيلاتهم محلياً."},
+
+{word:"derive",pos:"Verb",meaning1:"يستمد",meaning2:"يستنتج من مصدر",example:"The algorithm derives useful information from the collected data.",exampleAr:"تستخلص الخوارزمية معلومات مفيدة من البيانات المجمعة."},
+
+{word:"intrinsic",pos:"Adjective",meaning1:"جوهري",meaning2:"متأصل في طبيعة الشيء",example:"Curiosity is an intrinsic part of effective learning.",exampleAr:"الفضول جزء جوهري من التعلم الفعال."},
+
+{word:"explicit",pos:"Adjective",meaning1:"صريح",meaning2:"واضح ومحدد دون غموض",example:"The policy contains explicit rules regarding password security.",exampleAr:"تتضمن السياسة قواعد صريحة بشأن أمن كلمات المرور."},
+
+{word:"implicit",pos:"Adjective",meaning1:"ضمني",meaning2:"مفهوم دون أن يقال مباشرة",example:"The agreement contained an implicit expectation of cooperation.",exampleAr:"تضمن الاتفاق توقعاً ضمنياً بالتعاون."},
+
+{word:"arbitrary",pos:"Adjective",meaning1:"اعتباطي",meaning2:"يتم اختياره دون سبب واضح",example:"The restriction seemed arbitrary and difficult to justify.",exampleAr:"بدا القيد اعتباطياً ومن الصعب تبريره."},
+
+{word:"constrain",pos:"Verb",meaning1:"يقيد",meaning2:"يحد من الحرية أو الإمكانيات",example:"Limited memory can constrain the performance of the application.",exampleAr:"يمكن للذاكرة المحدودة أن تقيد أداء التطبيق."},
+
+{word:"profound",pos:"Adjective",meaning1:"عميق",meaning2:"شديد التأثير",example:"The discovery had a profound impact on modern medicine.",exampleAr:"كان للاكتشاف تأثير عميق على الطب الحديث."},
+
+{word:"versatile",pos:"Adjective",meaning1:"متعدد الاستخدامات",meaning2:"قادر على أداء أدوار مختلفة",example:"JavaScript is a versatile language used for both frontend and backend development.",exampleAr:"JavaScript لغة متعددة الاستخدامات تُستخدم في تطوير الواجهات والخلفيات."},
+
+{word:"deteriorate",pos:"Verb",meaning1:"يتدهور",meaning2:"يصبح أسوأ تدريجياً",example:"The system's performance began to deteriorate after several hours.",exampleAr:"بدأ أداء النظام في التدهور بعد عدة ساعات."},
+
+{word:"inefficient",pos:"Adjective",meaning1:"غير فعال",meaning2:"يهدر الوقت أو الموارد",example:"The old algorithm was inefficient when processing large datasets.",exampleAr:"كانت الخوارزمية القديمة غير فعالة عند معالجة مجموعات بيانات كبيرة."},
+
+{word:"meticulous",pos:"Adjective",meaning1:"دقيق جداً",meaning2:"يهتم بأصغر التفاصيل",example:"The developer was meticulous when reviewing the security configuration.",exampleAr:"كان المطور دقيقاً جداً عند مراجعة إعدادات الأمان."},
+
+{word:"noteworthy",pos:"Adjective",meaning1:"جدير بالملاحظة",meaning2:"مهم بشكل يستحق الاهتمام",example:"The latest release contains several noteworthy improvements.",exampleAr:"يتضمن الإصدار الأخير عدة تحسينات جديرة بالملاحظة."},
+
+{word:"subsequent",pos:"Adjective",meaning1:"لاحق",meaning2:"يأتي بعد حدث سابق",example:"The subsequent investigation revealed several configuration errors.",exampleAr:"كشفت التحقيقات اللاحقة عن عدة أخطاء في الإعدادات."},
+
+{word:"conventional",pos:"Adjective",meaning1:"تقليدي",meaning2:"متبع وفق الأساليب المعتادة",example:"The company abandoned its conventional approach to software testing.",exampleAr:"تخلت الشركة عن أسلوبها التقليدي في اختبار البرمجيات."},
+
+{word:"counterpart",pos:"Noun",meaning1:"نظير",meaning2:"شخص أو شيء يقابله في وظيفة أو دور",example:"The developer discussed the issue with his counterpart on the security team.",exampleAr:"ناقش المطور المشكلة مع نظيره في فريق الأمن."},
+
+{word:"inherent",pos:"Adjective",meaning1:"متأصل",meaning2:"جزء طبيعي من طبيعة الشيء",example:"Every complex system has inherent limitations.",exampleAr:"كل نظام معقد لديه قيود متأصلة."},
+
+{word:"adequate",pos:"Adjective",meaning1:"كافٍ",meaning2:"مناسب للغرض",example:"The server has adequate capacity for the current number of users.",exampleAr:"يمتلك الخادم سعة كافية للعدد الحالي من المستخدمين."},
+
+{word:"sustain",pos:"Verb",meaning1:"يحافظ على",meaning2:"يدعم استمرار شيء",example:"The infrastructure must sustain a large number of simultaneous requests.",exampleAr:"يجب أن تدعم البنية التحتية عدداً كبيراً من الطلبات المتزامنة."},
+
+{word:"anticipate",pos:"Verb",meaning1:"يتوقع",meaning2:"يستعد لشيء قبل حدوثه",example:"Developers should anticipate possible failures before deploying the system.",exampleAr:"ينبغي للمطورين توقع الأعطال المحتملة قبل نشر النظام."},
+
+{word:"coincide",pos:"Verb",meaning1:"يتزامن",meaning2:"يتطابق أو يحدث في الوقت نفسه",example:"The outage happened to coincide with a major software update.",exampleAr:"حدث الانقطاع بالتزامن مع تحديث برمجي رئيسي."},
+
+{word:"predominantly",pos:"Adverb",meaning1:"في الغالب",meaning2:"بشكل أساسي",example:"The application is predominantly used by experienced developers.",exampleAr:"يُستخدم التطبيق في الغالب من قبل مطورين ذوي خبرة."},
+
+{word:"concurrently",pos:"Adverb",meaning1:"بالتزامن",meaning2:"في الوقت نفسه",example:"Several requests can be processed concurrently by the server.",exampleAr:"يمكن للخادم معالجة عدة طلبات في الوقت نفسه."},
+
+{word:"accordingly",pos:"Adverb",meaning1:"وفقاً لذلك",meaning2:"بناءً على ما سبق",example:"The requirements changed, and the development plan was adjusted accordingly.",exampleAr:"تغيرت المتطلبات وتم تعديل خطة التطوير وفقاً لذلك."},
+
+{word:"nevertheless",pos:"Adverb",meaning1:"مع ذلك",meaning2:"رغم ذلك",example:"The task was difficult; nevertheless, the team completed it on time.",exampleAr:"كانت المهمة صعبة، ومع ذلك أكملها الفريق في الوقت المحدد."},
+
+{word:"substantially",pos:"Adverb",meaning1:"بشكل كبير",meaning2:"إلى حد ملحوظ",example:"The update substantially reduced the application's loading time.",exampleAr:"قلل التحديث وقت تحميل التطبيق بشكل كبير."},
+
+{word:"predominant",pos:"Adjective",meaning1:"السائد",meaning2:"الأكثر انتشاراً أو تأثيراً",example:"Security remains the predominant concern for the organization.",exampleAr:"يبقى الأمن هو الاهتمام السائد لدى المؤسسة."},
+
+{word:"viable",pos:"Adjective",meaning1:"قابل للاستمرار",meaning2:"قابل للتطبيق عملياً",example:"The team is searching for a viable alternative to the current architecture.",exampleAr:"يبحث الفريق عن بديل قابل للتطبيق للبنية الحالية."},
+
+{word:"obsolete",pos:"Adjective",meaning1:"قديم وغير مستخدم",meaning2:"متجاوز تقنياً",example:"The company replaced the obsolete authentication system.",exampleAr:"استبدلت الشركة نظام المصادقة المتجاوز تقنياً."},
+
+{word:"deviate",pos:"Verb",meaning1:"ينحرف",meaning2:"يبتعد عن مسار أو معيار",example:"The implementation should not deviate from the documented requirements.",exampleAr:"يجب ألا ينحرف التنفيذ عن المتطلبات الموثقة."},
+
+{word:"facilitate",pos:"Verb",meaning1:"يسهّل",meaning2:"يجعل عملية ما أكثر سهولة",example:"The new interface facilitates communication between developers and users.",exampleAr:"تسهل الواجهة الجديدة التواصل بين المطورين والمستخدمين."},
+
+{word:"hinder",pos:"Verb",meaning1:"يعيق",meaning2:"يجعل التقدم أكثر صعوبة",example:"Poor documentation can hinder the maintenance of a project.",exampleAr:"يمكن للتوثيق السيئ أن يعيق صيانة المشروع."},
+
+{word:"foster",pos:"Verb",meaning1:"يعزز",meaning2:"يشجع نمو شيء",example:"The program aims to foster creativity among young developers.",exampleAr:"يهدف البرنامج إلى تعزيز الإبداع لدى المطورين الشباب."},
+
+{word:"elaborate",pos:"Adjective",meaning1:"مفصل",meaning2:"معقد وغني بالتفاصيل",example:"The researcher provided an elaborate explanation of the methodology.",exampleAr:"قدم الباحث شرحاً مفصلاً للمنهجية."},
+
+{word:"elaborate",pos:"Verb",meaning1:"يفصل في الشرح",meaning2:"يوضح بمزيد من التفاصيل",example:"Could you elaborate on the security implications of this change?",exampleAr:"هل يمكنك التفصيل أكثر في الآثار الأمنية لهذا التغيير؟"},
+
+{word:"discrete",pos:"Adjective",meaning1:"منفصل",meaning2:"متميز عن غيره",example:"The system is divided into several discrete components.",exampleAr:"ينقسم النظام إلى عدة مكونات منفصلة."},
+
+{word:"contemporary",pos:"Adjective",meaning1:"معاصر",meaning2:"ينتمي إلى الوقت الحالي",example:"The course focuses on contemporary approaches to web security.",exampleAr:"تركز الدورة على الأساليب المعاصرة لأمن الويب."},
+
+{word:"comprehensive",pos:"Adjective",meaning1:"شامل",meaning2:"يغطي جوانب كثيرة",example:"The audit provided a comprehensive assessment of the network.",exampleAr:"قدم التدقيق تقييماً شاملاً للشبكة."},
+
+{word:"consistent",pos:"Adjective",meaning1:"متسق",meaning2:"ثابت وغير متناقض",example:"The results remained consistent across multiple tests.",exampleAr:"ظلت النتائج متسقة عبر اختبارات متعددة."},
+
+{word:"inconsistent",pos:"Adjective",meaning1:"غير متسق",meaning2:"متناقض أو غير ثابت",example:"The logs contain inconsistent timestamps.",exampleAr:"تحتوي السجلات على طوابع زمنية غير متسقة."},
+
+{word:"conceivably",pos:"Adverb",meaning1:"من الممكن تصوراً",meaning2:"بشكل محتمل",example:"The vulnerability could conceivably affect older versions of the software.",exampleAr:"من المحتمل أن تؤثر الثغرة في الإصدارات الأقدم من البرنامج."},
+
+{word:"consequently",pos:"Adverb",meaning1:"وبالتالي",meaning2:"نتيجة لذلك",example:"The server lacked sufficient memory and consequently became unstable.",exampleAr:"كان الخادم يفتقر إلى ذاكرة كافية وبالتالي أصبح غير مستقر."},
+
+{word:"notwithstanding",pos:"Preposition",meaning1:"على الرغم من",meaning2:"بغض النظر عن",example:"Notwithstanding the limitations, the solution remains useful.",exampleAr:"على الرغم من القيود، يظل الحل مفيداً."},
+
+{word:"whereas",pos:"Conjunction",meaning1:"بينما",meaning2:"في حين أن",example:"The first method is simple, whereas the second is more flexible.",exampleAr:"الطريقة الأولى بسيطة، بينما الثانية أكثر مرونة."},
+
+{word:"albeit",pos:"Conjunction",meaning1:"مع أن",meaning2:"رغم أن",example:"The solution is effective, albeit somewhat expensive.",exampleAr:"الحل فعال، رغم أنه مكلف إلى حد ما."},
+
+{word:"regardless",pos:"Adverb",meaning1:"بغض النظر",meaning2:"دون الاهتمام بالعامل المذكور",example:"The system should remain secure regardless of the user's device.",exampleAr:"ينبغي أن يظل النظام آمناً بغض النظر عن جهاز المستخدم."},
+
+{word:"respectively",pos:"Adverb",meaning1:"على التوالي",meaning2:"بالترتيب المذكور",example:"The two servers use 16GB and 32GB of RAM, respectively.",exampleAr:"يستخدم الخادمان 16 و32 غيغابايت من الذاكرة على التوالي."},
+
+{word:"approximately",pos:"Adverb",meaning1:"تقريباً",meaning2:"بشكل غير دقيق تماماً",example:"The process takes approximately ten seconds to complete.",exampleAr:"تستغرق العملية حوالي عشر ثوانٍ حتى تكتمل."},
+
+{word:"conventional",pos:"Adjective",meaning1:"مألوف وتقليدي",meaning2:"متوافق مع الممارسة المعتادة",example:"They rejected the conventional method in favor of automation.",exampleAr:"رفضوا الطريقة التقليدية لصالح الأتمتة."},
+
+{word:"comply",pos:"Verb",meaning1:"يمتثل",meaning2:"يلتزم بقاعدة أو طلب",example:"All applications must comply with the organization's security policy.",exampleAr:"يجب أن تمتثل جميع التطبيقات لسياسة الأمن الخاصة بالمؤسسة."},
+
+{word:"enforce",pos:"Verb",meaning1:"يفرض",meaning2:"يضمن الالتزام بقاعدة",example:"The server can enforce strong password requirements.",exampleAr:"يمكن للخادم فرض متطلبات قوية لكلمات المرور."},
+
+{word:"breach",pos:"Noun",meaning1:"اختراق",meaning2:"خرق لقاعدة أو اتفاق",example:"The company reported a serious security breach.",exampleAr:"أبلغت الشركة عن اختراق أمني خطير."},
+
+{word:"vulnerability",pos:"Noun",meaning1:"ثغرة",meaning2:"نقطة ضعف قابلة للاستغلال",example:"The researchers discovered a critical vulnerability in the application.",exampleAr:"اكتشف الباحثون ثغرة خطيرة في التطبيق."},
+
+{word:"exploit",pos:"Verb",meaning1:"يستغل",meaning2:"يستفيد من نقطة ضعف",example:"Attackers attempted to exploit the vulnerable endpoint.",exampleAr:"حاول المهاجمون استغلال نقطة النهاية الضعيفة."},
+
+{word:"exposure",pos:"Noun",meaning1:"تعرض",meaning2:"كشف شيء للخطر أو الجمهور",example:"The misconfiguration resulted in the exposure of sensitive information.",exampleAr:"أدى الإعداد الخاطئ إلى كشف معلومات حساسة."},
+
+{word:"disclose",pos:"Verb",meaning1:"يفصح عن",meaning2:"يكشف معلومات",example:"The company refused to disclose the details of the incident.",exampleAr:"رفضت الشركة الإفصاح عن تفاصيل الحادث."},
+
+{word:"infer",pos:"Verb",meaning1:"يستنتج",meaning2:"يستدل على شيء من الأدلة",example:"Researchers can infer the attacker's behavior from the logs.",exampleAr:"يمكن للباحثين استنتاج سلوك المهاجم من السجلات."},
+
+{word:"deduce",pos:"Verb",meaning1:"يستنبط",meaning2:"يصل إلى نتيجة منطقية",example:"From the available evidence, the analyst could deduce what had happened.",exampleAr:"من الأدلة المتاحة استطاع المحلل استنباط ما حدث."},
+
+{word:"distort",pos:"Verb",meaning1:"يشوه",meaning2:"يغير المعنى أو الشكل",example:"Poor compression can distort the quality of the image.",exampleAr:"يمكن للضغط السيئ أن يشوه جودة الصورة."},
+
+{word:"integrity",pos:"Noun",meaning1:"سلامة",meaning2:"نزاهة أو موثوقية البيانات",example:"Encryption alone does not guarantee data integrity.",exampleAr:"التشفير وحده لا يضمن سلامة البيانات."},
+
+{word:"confidential",pos:"Adjective",meaning1:"سري",meaning2:"مخصص لأشخاص محددين",example:"Employees must protect confidential customer information.",exampleAr:"يجب على الموظفين حماية معلومات العملاء السرية."},
+
+{word:"mandatory",pos:"Adjective",meaning1:"إلزامي",meaning2:"مطلوب ولا يمكن اختياره",example:"Two-factor authentication is mandatory for administrators.",exampleAr:"المصادقة الثنائية إلزامية للمسؤولين."},
+
+{word:"persistent",pos:"Adjective",meaning1:"مستمر",meaning2:"لا يختفي بسهولة",example:"The malware created a persistent mechanism for accessing the system.",exampleAr:"أنشأت البرمجية الخبيثة آلية مستمرة للوصول إلى النظام."},
+
+{word:"transient",pos:"Adjective",meaning1:"مؤقت",meaning2:"قصير المدة",example:"The application stores transient data in memory.",exampleAr:"يخزن التطبيق البيانات المؤقتة في الذاكرة."},
+
+{word:"redundant",pos:"Adjective",meaning1:"زائد عن الحاجة",meaning2:"مكرر دون فائدة",example:"Several redundant functions were removed from the codebase.",exampleAr:"تم حذف عدة وظائف زائدة عن الحاجة من قاعدة الشيفرة."},
+
+{word:"scalable",pos:"Adjective",meaning1:"قابل للتوسع",meaning2:"يمكنه التعامل مع نمو الحمل",example:"The architecture must be scalable enough to support millions of users.",exampleAr:"يجب أن تكون البنية قابلة للتوسع بما يكفي لدعم ملايين المستخدمين."},
+
+{word:"modular",pos:"Adjective",meaning1:"مجزأ إلى وحدات",meaning2:"يعتمد على مكونات مستقلة",example:"A modular architecture makes large applications easier to maintain.",exampleAr:"تجعل البنية المعيارية التطبيقات الكبيرة أسهل في الصيانة."},
+
+{word:"deprecated",pos:"Adjective",meaning1:"مهجور برمجياً",meaning2:"لم يعد موصى باستخدامه",example:"This API has been deprecated and should be replaced.",exampleAr:"تم إهمال واجهة API هذه وينبغي استبدالها."},
+
+{word:"invoke",pos:"Verb",meaning1:"يستدعي",meaning2:"يطلب تنفيذ وظيفة",example:"The application invokes the API whenever the user submits a form.",exampleAr:"يستدعي التطبيق واجهة API كلما أرسل المستخدم نموذجاً."},
+
+{word:"retrieve",pos:"Verb",meaning1:"يسترجع",meaning2:"يحصل على بيانات محفوظة",example:"The application retrieves the user's settings from local storage.",exampleAr:"يسترجع التطبيق إعدادات المستخدم من التخزين المحلي."},
+
+{word:"persist",pos:"Verb",meaning1:"يحفظ بشكل دائم",meaning2:"يستمر رغم إعادة التشغيل",example:"User preferences persist even after the browser is closed.",exampleAr:"تبقى تفضيلات المستخدم محفوظة حتى بعد إغلاق المتصفح."},
+
+{word:"aggregate",pos:"Verb",meaning1:"يجمع",meaning2:"يدمج بيانات متعددة",example:"The dashboard aggregates statistics from several sources.",exampleAr:"تجمع لوحة التحكم الإحصاءات من عدة مصادر."},
+
+{word:"validate",pos:"Verb",meaning1:"يتحقق من صحة",meaning2:"يتأكد من استيفاء الشروط",example:"The server validates every request before processing it.",exampleAr:"يتحقق الخادم من صحة كل طلب قبل معالجته."},
+
+{word:"sanitize",pos:"Verb",meaning1:"ينظف البيانات",meaning2:"يزيل أو يمنع المدخلات الخطرة",example:"The application must sanitize user input before storing it.",exampleAr:"يجب على التطبيق تنظيف مدخلات المستخدم قبل تخزينها."},
+
+{word:"authorize",pos:"Verb",meaning1:"يصرح",meaning2:"يسمح بالوصول بعد التحقق",example:"The server authorizes the request after authentication succeeds.",exampleAr:"يصرح الخادم بالطلب بعد نجاح المصادقة."},
+
+{word:"authenticate",pos:"Verb",meaning1:"يصادق",meaning2:"يتحقق من هوية المستخدم",example:"Users must authenticate before accessing private resources.",exampleAr:"يجب على المستخدمين إثبات هويتهم قبل الوصول إلى الموارد الخاصة."},
+
+{word:"reconcile",pos:"Verb",meaning1:"يوفق بين",meaning2:"يحل الاختلاف بين معلومات",example:"The accountant reconciled the two sets of financial records.",exampleAr:"وفّق المحاسب بين مجموعتي السجلات المالية."},
+
+{word:"amend",pos:"Verb",meaning1:"يعدل",meaning2:"يجري تغييراً رسمياً",example:"The team decided to amend the original specification.",exampleAr:"قرر الفريق تعديل المواصفات الأصلية."},
+
+{word:"retain",pos:"Verb",meaning1:"يحتفظ بـ",meaning2:"يبقي شيئاً بدلاً من التخلص منه",example:"The browser may retain certain preferences locally.",exampleAr:"قد يحتفظ المتصفح ببعض التفضيلات محلياً."},
+
+{word:"jeopardize",pos:"Verb",meaning1:"يعرض للخطر",meaning2:"يهدد نتيجة أو وضعاً",example:"Ignoring security warnings could jeopardize the entire project.",exampleAr:"قد يؤدي تجاهل تحذيرات الأمان إلى تعريض المشروع بأكمله للخطر."},
+
+{word:"prohibit",pos:"Verb",meaning1:"يحظر",meaning2:"يمنع رسمياً",example:"The policy prohibits employees from sharing their credentials.",exampleAr:"تحظر السياسة على الموظفين مشاركة بيانات اعتمادهم."},
+
+{word:"scrutiny",pos:"Noun",meaning1:"تدقيق",meaning2:"فحص دقيق",example:"The new system came under intense scrutiny after the incident.",exampleAr:"خضع النظام الجديد لتدقيق مكثف بعد الحادث."},
+
+{word:"criterion",pos:"Noun",meaning1:"معيار",meaning2:"شرط يستخدم للحكم أو الاختيار",example:"Security is an important criterion when selecting a framework.",exampleAr:"الأمن معيار مهم عند اختيار إطار العمل."},
+
+{word:"constraint",pos:"Noun",meaning1:"قيد",meaning2:"عامل يحد من الخيارات",example:"Memory is a major constraint on this machine.",exampleAr:"الذاكرة قيد رئيسي على هذا الجهاز."},
+
+{word:"insight",pos:"Noun",meaning1:"رؤية عميقة",meaning2:"فهم مهم لمشكلة أو موضوع",example:"The analysis provided valuable insight into user behavior.",exampleAr:"قدم التحليل فهماً عميقاً قيماً لسلوك المستخدم."},
+
+{word:"drawback",pos:"Noun",meaning1:"عيب",meaning2:"جانب سلبي",example:"The main drawback of the solution is its complexity.",exampleAr:"العيب الرئيسي في الحل هو تعقيده."},
+
+{word:"trade-off",pos:"Noun",meaning1:"مقايضة",meaning2:"التخلي عن ميزة للحصول على أخرى",example:"There is always a trade-off between performance and simplicity.",exampleAr:"هناك دائماً مقايضة بين الأداء والبساطة."},
+
+{word:"nuance",pos:"Noun",meaning1:"فارق دقيق",meaning2:"تفصيل صغير يغير المعنى",example:"Understanding the nuance of the requirement prevented a costly mistake.",exampleAr:"ساعد فهم الفارق الدقيق في المتطلب على منع خطأ مكلف."},
+
+{word:"threshold",pos:"Noun",meaning1:"عتبة",meaning2:"حد يبدأ عنده تأثير معين",example:"The system sends an alert when CPU usage exceeds the threshold.",exampleAr:"يرسل النظام تنبيهاً عندما يتجاوز استخدام المعالج العتبة المحددة."},
+
+{word:"paradigm",pos:"Noun",meaning1:"نموذج فكري",meaning2:"أسلوب أو إطار عام للتفكير",example:"Object-oriented programming represents a different programming paradigm.",exampleAr:"تمثل البرمجة كائنية التوجه نموذجاً مختلفاً في البرمجة."},
+
+{word:"proficiency",pos:"Noun",meaning1:"إتقان",meaning2:"مستوى عالٍ من المهارة",example:"Regular practice is essential for developing proficiency in English.",exampleAr:"الممارسة المنتظمة ضرورية لتطوير إتقان اللغة الإنجليزية."},
+
+{word:"counterproductive",pos:"Adjective",meaning1:"عكسي النتيجة",meaning2:"يؤدي إلى نتيجة مخالفة للهدف",example:"Skipping revision may be counterproductive when learning vocabulary.",exampleAr:"قد يكون تخطي المراجعة عكسياً للنتيجة عند تعلم المفردات."},
+
+{word:"deliberately",pos:"Adverb",meaning1:"عن قصد",meaning2:"بعد تفكير متعمد",example:"The developer deliberately avoided unnecessary dependencies.",exampleAr:"تجنب المطور عن قصد الاعتماديات غير الضرورية."},
+
+{word:"subsequently",pos:"Adverb",meaning1:"لاحقاً",meaning2:"بعد ذلك",example:"The vulnerability was subsequently fixed by the development team.",exampleAr:"تم لاحقاً إصلاح الثغرة من قبل فريق التطوير."},
+
+{word:"arguably",pos:"Adverb",meaning1:"يمكن القول",meaning2:"وفق حجة قابلة للنقاش",example:"This is arguably one of the most important concepts in web security.",exampleAr:"يمكن القول إن هذا أحد أهم المفاهيم في أمن الويب."},
+
+{word:"ultimately",pos:"Adverb",meaning1:"في نهاية المطاف",meaning2:"بعد كل شيء أو نتائج الأحداث",example:"The quality of the final product ultimately depends on careful testing.",exampleAr:"تعتمد جودة المنتج النهائي في نهاية المطاف على الاختبار الدقيق."},
+
+{word:"predicament",pos:"Noun",meaning1:"مأزق",meaning2:"وضع صعب يحتاج إلى حل",example:"The developer found himself in a difficult predicament after the deployment failed.",exampleAr:"وجد المطور نفسه في مأزق صعب بعد فشل النشر."},
+
+{word:"provisional",pos:"Adjective",meaning1:"مؤقت",meaning2:"غير نهائي",example:"The team reached a provisional agreement while waiting for further evidence.",exampleAr:"توصل الفريق إلى اتفاق مؤقت أثناء انتظار المزيد من الأدلة."},
+
+{word:"scrupulous",pos:"Adjective",meaning1:"شديد الدقة",meaning2:"ملتزم بالمبادئ والتفاصيل",example:"The researcher was scrupulous about documenting every experiment.",exampleAr:"كان الباحث شديد الدقة في توثيق كل تجربة."}
+
+];
+
+/* ============================================================
+   DATABASE INITIALIZATION
+   ============================================================ */
+
+function normalizeWord(word){
+    return {
+        id:word.id || uid(),
+        word:word.word,
+        pos:word.pos,
+        meaning1:word.meaning1,
+        meaning2:word.meaning2,
+        example:word.example,
+        exampleAr:word.exampleAr,
+        createdAt:word.createdAt || Date.now()
+    };
+}
+
+function getDatabase(){
+    const raw = localStorage.getItem(STORAGE_KEY);
+
+    if(!raw){
+        const initial = INITIAL_WORDS.map(normalizeWord);
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(initial));
+        return initial;
+    }
+
+    try{
+        const data = JSON.parse(raw);
+
+        if(!Array.isArray(data) || data.length === 0){
+            throw new Error("Invalid database");
+        }
+
+        return data.map(normalizeWord);
+
+    }catch(error){
+        const initial = INITIAL_WORDS.map(normalizeWord);
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(initial));
+        return initial;
+    }
+}
+
+function saveDatabase(){
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(database));
+}
+
+function getProgress(){
+    const raw = localStorage.getItem(PROGRESS_KEY);
+
+    if(!raw){
+        return {};
+    }
+
+    try{
+        return JSON.parse(raw) || {};
+    }catch{
+        return {};
+    }
+}
+
+function saveProgress(){
+    localStorage.setItem(PROGRESS_KEY,JSON.stringify(progress));
+}
+
+let database = getDatabase();
+let progress = getProgress();
+
+/* ============================================================
+   PROGRESS MODEL
+   ============================================================ */
+
+function getCardProgress(id){
+    if(!progress[id]){
+        progress[id] = {
+            repetitions:0,
+            lastReviewed:null,
+            nextReview:null,
+            rating:null
+        };
+    }
+
+    return progress[id];
+}
+
+function isDue(word){
+    const p = getCardProgress(word.id);
+
+    if(!p.nextReview){
+        return true;
+    }
+
+    return p.nextReview <= todayISO();
+}
+
+function scheduleWord(wordId,rating){
+    const p = getCardProgress(wordId);
+
+    const intervals = {
+        hard:1,
+        good:3,
+        easy:5
+    };
+
+    const days = intervals[rating];
+
+    p.repetitions += 1;
+    p.lastReviewed = todayISO();
+    p.nextReview = addDays(todayISO(),days);
+    p.rating = rating;
+
+    saveProgress();
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+
+const PAGE_TITLES = {
+    dashboard:"لوحة التحكم",
+    study:"جلسة المراجعة",
+    library:"مكتبة الكلمات",
+    settings:"الإعدادات والبيانات"
+};
+
+function showPage(page){
+
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    const target = document.getElementById(page);
+
+    if(target){
+        target.classList.add("active");
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn=>{
+        btn.classList.toggle(
+            "active",
+            btn.dataset.page === page
+        );
+    });
+
+    $("#pageTitle").textContent = PAGE_TITLES[page] || "LexiMaster";
+
+    $("#sidebar").classList.remove("open");
+
+    if(page === "dashboard"){
+        renderDashboard();
+    }
+
+    if(page === "library"){
+        renderLibrary();
+    }
+
+    if(page === "study"){
+        startStudySession();
+    }
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        showPage(btn.dataset.page);
+    });
+});
+
+$("#mobileMenu").addEventListener("click",()=>{
+    $("#sidebar").classList.toggle("open");
+});
+
+$("#startStudy").addEventListener("click",()=>{
+    showPage("study");
+});
+
+$("#quickAdd").addEventListener("click",()=>{
+    openAddModal();
+});
+
+$("#dashboardAdd").addEventListener("click",()=>{
+    openAddModal();
+});
+
+$("#libraryAdd").addEventListener("click",()=>{
+    openAddModal();
+});
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+
+function getDueWords(){
+    return database.filter(isDue);
+}
+
+function getMasteredCount(){
+
+    return database.filter(word=>{
+        const p = getCardProgress(word.id);
+        return p.repetitions >= 3 && p.rating === "easy";
+    }).length;
+
+}
+
+function renderDashboard(){
+
+    const due = getDueWords();
+    const mastered = getMasteredCount();
+
+    const total = database.length;
+
+    const progressPercent =
+        total === 0
+        ? 0
+        : Math.round((mastered / total) * 100);
+
+    $("#statTotal").textContent = total;
+    $("#statDue").textContent = due.length;
+    $("#statMastered").textContent = mastered;
+    $("#statProgress").textContent = progressPercent + "%";
+
+    const list = $("#todayList");
+
+    if(due.length === 0){
+
+        list.innerHTML = `
+            <div class="empty" style="padding:35px 10px">
+                <div class="empty-icon">✓</div>
+                <div>لا توجد بطاقات مستحقة الآن.</div>
+            </div>
+        `;
+
+        return;
+    }
+
+    list.innerHTML = due
+        .slice(0,8)
+        .map(word=>{
+
+            const p = getCardProgress(word.id);
+
+            return `
+                <div class="today-item">
+
+                    <div>
+                        <strong>${escapeHTML(word.word)}</strong>
+                        <div style="color:#8493aa;font-size:11px;margin-top:3px">
+                            ${escapeHTML(word.pos)}
+                        </div>
+                    </div>
+
+                    <span class="badge ${
+                        p.repetitions
+                        ? "badge-due"
+                        : "badge-new"
+                    }">
+                        ${p.repetitions ? "مراجعة" : "جديدة"}
+                    </span>
+
+                </div>
+            `;
+
+        })
+        .join("");
+
+}
+
+/* ============================================================
+   STUDY ENGINE
+   ============================================================ */
+
+let studyQueue = [];
+let currentStudyIndex = 0;
+let currentStudyWord = null;
+
+function startStudySession(){
+
+    studyQueue = getDueWords();
+
+    currentStudyIndex = 0;
+
+    renderStudyCard();
+}
+
+function renderStudyCard(){
+
+    const container = $("#studyCardContainer");
+
+    if(studyQueue.length === 0){
+
+        container.innerHTML = `
+            <div class="panel empty">
+                <div class="empty-icon">🎉</div>
+                <h2 style="color:white;margin:0 0 10px">
+                    انتهت مراجعة اليوم
+                </h2>
+                <p>
+                    لا توجد بطاقات مستحقة حالياً.
+                    يمكنك العودة لاحقاً لمتابعة المراجعة.
+                </p>
+                <button class="btn btn-primary" onclick="showPage('dashboard')">
+                    العودة للوحة التحكم
+                </button>
+            </div>
+        `;
+
+        $("#studyProgressText").textContent = "0 / 0";
+        $("#studyDueText").textContent = "0 مستحقة";
+        $("#studyProgressBar").style.width = "100%";
+
+        return;
+    }
+
+    currentStudyWord =
+        studyQueue[currentStudyIndex];
+
+    const total = studyQueue.length;
+
+    $("#studyProgressText").textContent =
+        `${currentStudyIndex + 1} / ${total}`;
+
+    $("#studyDueText").textContent =
+        `${total - currentStudyIndex} متبقية`;
+
+    $("#studyProgressBar").style.width =
+        `${((currentStudyIndex) / total) * 100}%`;
+
+    const word = currentStudyWord;
+
+    container.innerHTML = `
+
+        <div class="flashcard" id="activeFlashcard">
+
+            <div class="card-inner">
+
+                <!-- FRONT -->
+
+                <div class="card-face">
+
+                    <div class="card-number">
+                        بطاقة ${currentStudyIndex + 1}
+                    </div>
+
+                    <div class="keyword">
+                        ${escapeHTML(word.word)}
+                    </div>
+
+                    <div class="pos">
+                        ${escapeHTML(word.pos)}
+                    </div>
+
+                    <div class="card-actions">
+
+                        <button
+                            class="btn btn-blue"
+                            id="speakWord"
+                        >
+                            🔊 نطق الكلمة
+                        </button>
+
+                        <button
+                            class="btn btn-primary"
+                            id="flipCard"
+                        >
+                            ↻ قلب البطاقة
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- BACK -->
+
+                <div class="card-face card-back">
+
+                    <div class="card-number">
+                        معنى الكلمة
+                    </div>
+
+                    <div class="meaning-grid">
+
+                        <div class="meaning">
+
+                            <div class="meaning-number">
+                                المعنى الأول
+                            </div>
+
+                            <div class="meaning-text">
+                                ${escapeHTML(word.meaning1)}
+                            </div>
+
+                        </div>
+
+                        <div class="meaning">
+
+                            <div class="meaning-number">
+                                المعنى الثاني
+                            </div>
+
+                            <div class="meaning-text">
+                                ${escapeHTML(word.meaning2)}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="example">
+
+                        <div class="example-en">
+                            ${escapeHTML(word.example)}
+                        </div>
+
+                        <div class="example-ar">
+                            ${escapeHTML(word.exampleAr)}
+                        </div>
+
+                    </div>
+
+                    <div class="card-actions">
+
+                        <button
+                            class="btn btn-blue"
+                            id="speakExample"
+                        >
+                            🔊 نطق المثال
+                        </button>
+
+                    </div>
+
+                    <div class="rating" id="ratingArea">
+
+                        <button class="hard" data-rating="hard">
+                            🔴 صعب
+                            <small>غداً</small>
+                        </button>
+
+                        <button class="good" data-rating="good">
+                            🟢 جيد
+                            <small>بعد 3 أيام</small>
+                        </button>
+
+                        <button class="easy" data-rating="easy">
+                            🔵 سهل جداً
+                            <small>بعد 5 أيام</small>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+    $("#flipCard").addEventListener("click",flipCard);
+
+    /*
+       ========================================================
+       NEW FEATURE:
+       DOUBLE LEFT CLICK ON THE MAIN FLASHCARD TO FLIP
+       ========================================================
+    */
+
+    $("#activeFlashcard").addEventListener("dblclick",event=>{
+
+        if(event.button === 0){
+
+            event.preventDefault();
+
+            flipCard();
+
+        }
+
+    });
+
+    $("#speakWord").addEventListener("click",()=>{
+        speak(word.word);
+    });
+
+    $("#speakExample").addEventListener("click",()=>{
+        speak(word.example);
+    });
+
+    document.querySelectorAll("[data-rating]").forEach(button=>{
+        button.addEventListener("click",()=>{
+            rateCurrentCard(button.dataset.rating);
+        });
+    });
+
+}
+
+function flipCard(){
+
+    const card = $("#activeFlashcard");
+
+    if(!card) return;
+
+    card.classList.add("flipped");
+
+    setTimeout(()=>{
+        const rating = $("#ratingArea");
+
+        if(rating){
+            rating.classList.add("show");
+        }
+    },350);
+
+}
+
+function rateCurrentCard(rating){
+
+    if(!currentStudyWord) return;
+
+    scheduleWord(currentStudyWord.id,rating);
+
+    const card = $("#activeFlashcard");
+
+    if(card){
+
+        card.style.transition =
+            "opacity .25s, transform .25s";
+
+        card.style.opacity = "0";
+        card.style.transform =
+            "translateX(-35px) scale(.97)";
+
+    }
+
+    setTimeout(()=>{
+
+        currentStudyIndex++;
+
+        renderStudyCard();
+
+        renderDashboard();
+
+    },260);
+
+}
+
+/* ============================================================
+   SPEECH API
+   ============================================================ */
+
+function speak(text){
+
+    if(!("speechSynthesis" in window)){
+
+        showToast("المتصفح لا يدعم النطق الصوتي.");
+
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance =
+        new SpeechSynthesisUtterance(text);
+
+    utterance.lang = "en-US";
+    utterance.rate = .88;
+    utterance.pitch = 1;
+
+    window.speechSynthesis.speak(utterance);
+}
+
+/* ============================================================
+   LIBRARY
+   ============================================================ */
+
+function renderLibrary(){
+
+    const query =
+        $("#searchInput").value.trim().toLowerCase();
+
+    const pos =
+        $("#posFilter").value;
+
+    let words = database.filter(word=>{
+
+        const searchable =
+            `${word.word} ${word.meaning1} ${word.meaning2}`
+            .toLowerCase();
+
+        const matchesQuery =
+            !query || searchable.includes(query);
+
+        const matchesPos =
+            pos === "all" || word.pos === pos;
+
+        return matchesQuery && matchesPos;
+
+    });
+
+    const grid = $("#libraryGrid");
+
+    if(words.length === 0){
+
+        grid.innerHTML = `
+            <div class="empty" style="grid-column:1/-1">
+                <div class="empty-icon">⌕</div>
+                لا توجد كلمات مطابقة.
+            </div>
+        `;
+
+        return;
+    }
+
+    grid.innerHTML = words.map(word=>{
+
+        const p = getCardProgress(word.id);
+
+        let status = "بطاقة جديدة";
+
+        if(p.nextReview){
+            status =
+                `المراجعة القادمة: ${p.nextReview}`;
+        }
+
+        return `
+
+            <article class="word-card">
+
+                <div class="word-head">
+
+                    <div>
+                        <div class="word-name">
+                            ${escapeHTML(word.word)}
+                        </div>
+
+                        <div class="word-pos">
+                            ${escapeHTML(word.pos)}
+                        </div>
+                    </div>
+
+                    <button
+                        class="small-btn"
+                        style="max-width:45px"
+                        onclick="speak('${escapeHTML(word.word).replaceAll("'","\\'")}' )"
+                    >
+                        🔊
+                    </button>
+
+                </div>
+
+                <div class="word-meanings">
+
+                    <div>
+                        <strong>1.</strong>
+                        ${escapeHTML(word.meaning1)}
+                    </div>
+
+                    <div>
+                        <strong>2.</strong>
+                        ${escapeHTML(word.meaning2)}
+                    </div>
+
+                </div>
+
+                <div class="word-status">
+                    ${status}
+                </div>
+
+                <div class="word-actions">
+
+                    <button
+                        class="small-btn"
+                        onclick="editWord('${word.id}')"
+                    >
+                        تعديل
+                    </button>
+
+                    <button
+                        class="small-btn"
+                        onclick="deleteWord('${word.id}')"
+                    >
+                        حذف
+                    </button>
+
+                </div>
+
+            </article>
+
+        `;
+
+    }).join("");
+
+}
+
+$("#searchInput").addEventListener(
+    "input",
+    renderLibrary
+);
+
+$("#posFilter").addEventListener(
+    "change",
+    renderLibrary
+);
+
+/* ============================================================
+   CRUD MODAL
+   ============================================================ */
+
+function openAddModal(){
+
+    $("#modalTitle").textContent =
+        "إضافة بطاقة جديدة";
+
+    $("#editId").value = "";
+
+    $("#wordForm").reset();
+
+    $("#wordModal").classList.add("show");
+
+    setTimeout(()=>{
+        $("#word").focus();
+    },100);
+
+}
+
+function openEditModal(word){
+
+    $("#modalTitle").textContent =
+        "تعديل البطاقة";
+
+    $("#editId").value = word.id;
+
+    $("#word").value = word.word;
+    $("#pos").value = word.pos;
+    $("#meaning1").value = word.meaning1;
+    $("#meaning2").value = word.meaning2;
+    $("#example").value = word.example;
+    $("#exampleAr").value = word.exampleAr;
+
+    $("#wordModal").classList.add("show");
+
+}
+
+function editWord(id){
+
+    const word =
+        database.find(item=>item.id === id);
+
+    if(word){
+        openEditModal(word);
+    }
+
+}
+
+function deleteWord(id){
+
+    const word =
+        database.find(item=>item.id === id);
+
+    if(!word) return;
+
+    const confirmed =
+        confirm(
+            `هل تريد حذف كلمة "${word.word}"؟`
+        );
+
+    if(!confirmed) return;
+
+    database =
+        database.filter(item=>item.id !== id);
+
+    delete progress[id];
+
+    saveDatabase();
+    saveProgress();
+
+    renderLibrary();
+    renderDashboard();
+
+    showToast("تم حذف البطاقة.");
+
+}
+
+$("#wordForm").addEventListener("submit",event=>{
+
+    event.preventDefault();
+
+    const editId =
+        $("#editId").value.trim();
+
+    const payload = {
+
+        word:$("#word").value.trim(),
+
+        pos:$("#pos").value,
+
+        meaning1:$("#meaning1").value.trim(),
+
+        meaning2:$("#meaning2").value.trim(),
+
+        example:$("#example").value.trim(),
+
+        exampleAr:$("#exampleAr").value.trim()
+
+    };
+
+    if(
+        !payload.word ||
+        !payload.meaning1 ||
+        !payload.meaning2 ||
+        !payload.example ||
+        !payload.exampleAr
+    ){
+
+        showToast("يرجى إكمال جميع الحقول.");
+
+        return;
+    }
+
+    if(editId){
+
+        const index =
+            database.findIndex(
+                item=>item.id === editId
+            );
+
+        if(index !== -1){
+
+            database[index] = {
+                ...database[index],
+                ...payload
+            };
+
+        }
+
+        showToast("تم تعديل البطاقة.");
+
+    }else{
+
+        const newWord =
+            normalizeWord(payload);
+
+        database.unshift(newWord);
+
+        showToast("تمت إضافة البطاقة.");
+
+    }
+
+    saveDatabase();
+
+    closeModal();
+
+    renderLibrary();
+    renderDashboard();
+
+});
+
+function closeModal(){
+
+    $("#wordModal").classList.remove("show");
+
+}
+
+$("#closeModal").addEventListener(
+    "click",
+    closeModal
+);
+
+$("#cancelModal").addEventListener(
+    "click",
+    closeModal
+);
+
+$("#wordModal").addEventListener("click",event=>{
+
+    if(event.target === $("#wordModal")){
+        closeModal();
+    }
+
+});
+
+/* ============================================================
+   EXPORT / IMPORT
+   ============================================================ */
+
+$("#exportData").addEventListener("click",()=>{
+
+    const data = {
+
+        version:1,
+
+        exportedAt:new Date().toISOString(),
+
+        database,
+
+        progress
+
+    };
+
+    const blob =
+        new Blob(
+            [JSON.stringify(data,null,2)],
+            {type:"application/json"}
+        );
+
+    const url =
+        URL.createObjectURL(blob);
+
+    const a =
+        document.createElement("a");
+
+    a.href = url;
+
+    a.download =
+        `leximaster-backup-${todayISO()}.json`;
+
+    document.body.appendChild(a);
+
+    a.click();
+
+    a.remove();
+
+    URL.revokeObjectURL(url);
+
+    showToast("تم تصدير النسخة الاحتياطية.");
+
+});
+
+$("#importDataBtn").addEventListener("click",()=>{
+    $("#importData").click();
+});
+
+$("#importData").addEventListener(
+    "change",
+    event=>{
+
+        const file =
+            event.target.files[0];
+
+        if(!file) return;
+
+        const reader =
+            new FileReader();
+
+        reader.onload = ()=>{
+
+            try{
+
+                const data =
+                    JSON.parse(reader.result);
+
+                if(
+                    !Array.isArray(data.database)
+                ){
+                    throw new Error("Invalid file");
+                }
+
+                database =
+                    data.database.map(normalizeWord);
+
+                progress =
+                    data.progress || {};
+
+                saveDatabase();
+                saveProgress();
+
+                renderDashboard();
+                renderLibrary();
+
+                showToast(
+                    "تم استيراد البيانات بنجاح."
+                );
+
+            }catch(error){
+
+                showToast(
+                    "ملف النسخة الاحتياطية غير صالح."
+                );
+
+            }
+
+            event.target.value = "";
+
+        };
+
+        reader.readAsText(file);
+
+    }
+);
+
+/* ============================================================
+   RESET PROGRESS
+   ============================================================ */
+
+$("#resetProgress").addEventListener(
+    "click",
+    ()=>{
+
+        const confirmed =
+            confirm(
+                "هل تريد حذف جميع بيانات التقدم وإعادة كل البطاقات كجديدة؟"
+            );
+
+        if(!confirmed) return;
+
+        progress = {};
+
+        saveProgress();
+
+        renderDashboard();
+        renderLibrary();
+
+        showToast(
+            "تمت إعادة ضبط التقدم."
+        );
+
+    }
+);
+
+/* ============================================================
+   RESTORE ORIGINAL DATABASE
+   ============================================================ */
+
+$("#restoreDefaults").addEventListener(
+    "click",
+    ()=>{
+
+        const confirmed =
+            confirm(
+                "سيؤدي هذا إلى حذف البطاقات التي أضفتها والتعديلات الحالية. هل تريد المتابعة؟"
+            );
+
+        if(!confirmed) return;
+
+        database =
+            INITIAL_WORDS.map(normalizeWord);
+
+        progress = {};
+
+        saveDatabase();
+        saveProgress();
+
+        renderDashboard();
+        renderLibrary();
+
+        showToast(
+            "تمت استعادة قاعدة البيانات الأصلية."
+        );
+
+    }
+);
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+
+let toastTimer = null;
+
+function showToast(message){
+
+    const toast = $("#toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer =
+        setTimeout(()=>{
+            toast.classList.remove("show");
+        },2600);
+
+}
+
+/* ============================================================
+   KEYBOARD SHORTCUTS
+   ============================================================ */
+
+document.addEventListener("keydown",event=>{
+
+    const activePage =
+        document.querySelector(".page.active");
+
+    if(!activePage) return;
+
+    if(activePage.id !== "study") return;
+
+    if(event.key === " "){
+
+        const target =
+            event.target.tagName;
+
+        if(
+            target !== "INPUT" &&
+            target !== "TEXTAREA"
+        ){
+
+            event.preventDefault();
+
+            const card =
+                $("#activeFlashcard");
+
+            if(
+                card &&
+                !card.classList.contains("flipped")
+            ){
+                flipCard();
+            }
+
+        }
+
+    }
+
+    if(event.key.toLowerCase() === "h"){
+
+        const button =
+            document.querySelector(
+                '[data-rating="hard"]'
+            );
+
+        if(button && $("#ratingArea")?.classList.contains("show")){
+            rateCurrentCard("hard");
+        }
+
+    }
+
+    if(event.key.toLowerCase() === "g"){
+
+        const button =
+            document.querySelector(
+                '[data-rating="good"]'
+            );
+
+        if(button && $("#ratingArea")?.classList.contains("show")){
+            rateCurrentCard("good");
+        }
+
+    }
+
+    if(event.key.toLowerCase() === "e"){
+
+        const button =
+            document.querySelector(
+                '[data-rating="easy"]'
+            );
+
+        if(button && $("#ratingArea")?.classList.contains("show")){
+            rateCurrentCard("easy");
+        }
+
+    }
+
+});
+
+/* ============================================================
+   DAILY DATE CHANGE HANDLING
+   ============================================================ */
+
+let lastKnownDate = todayISO();
+
+setInterval(()=>{
+
+    const currentDate = todayISO();
+
+    if(currentDate !== lastKnownDate){
+
+        lastKnownDate = currentDate;
+
+        renderDashboard();
+
+        const activePage =
+            document.querySelector(".page.active");
+
+        if(activePage?.id === "study"){
+            startStudySession();
+        }
+
+    }
+
+},60000);
+
+/* ============================================================
+   INITIAL RENDER
+   ============================================================ */
+
+renderDashboard();
+renderLibrary();
+
+console.log(
+    "LexiMaster loaded:",
+    database.length,
+    "cards"
+);
+
+</script>
+
+</body>
+</html>
