@@ -1,0 +1,963 @@
+[
+  {
+    "word": "mitigate",
+    "pos": "Verb",
+    "meaning1": "يخفف / يقلل من حدة شيء",
+    "meaning2": "يحد من الضرر أو الخطر",
+    "example": "The company introduced new measures to mitigate the risks of data breaches.",
+    "exampleAr": "أدخلت الشركة إجراءات جديدة للحد من مخاطر اختراقات البيانات."
+  },
+  {
+    "word": "compelling",
+    "pos": "Adjective",
+    "meaning1": "مقنع بقوة",
+    "meaning2": "جذاب ويصعب تجاهله",
+    "example": "She presented a compelling argument for changing the current system.",
+    "exampleAr": "قدمت حجة مقنعة بقوة لتغيير النظام الحالي."
+  },
+  {
+    "word": "subtle",
+    "pos": "Adjective",
+    "meaning1": "دقيق وغير واضح مباشرة",
+    "meaning2": "خفيف يصعب ملاحظته",
+    "example": "There was a subtle difference between the two versions of the report.",
+    "exampleAr": "كان هناك اختلاف دقيق بين نسختي التقرير."
+  },
+  {
+    "word": "scrutinize",
+    "pos": "Verb",
+    "meaning1": "يفحص بدقة",
+    "meaning2": "يدقق في التفاصيل بعناية",
+    "example": "Security experts scrutinized the application's source code.",
+    "exampleAr": "دقق خبراء الأمن في الشيفرة المصدرية للتطبيق."
+  },
+  {
+    "word": "resilient",
+    "pos": "Adjective",
+    "meaning1": "مرن وقادر على التعافي",
+    "meaning2": "مقاوم للضغوط أو الصدمات",
+    "example": "The system was designed to remain resilient under heavy traffic.",
+    "exampleAr": "صُمم النظام ليظل قادراً على الصمود تحت ضغط حركة المرور المرتفعة."
+  },
+  {
+    "word": "ambiguous",
+    "pos": "Adjective",
+    "meaning1": "غامض",
+    "meaning2": "قابل لأكثر من تفسير",
+    "example": "The instructions were too ambiguous for the developers to implement correctly.",
+    "exampleAr": "كانت التعليمات غامضة جداً بحيث تعذر على المطورين تنفيذها بشكل صحيح."
+  },
+  {
+    "word": "coherent",
+    "pos": "Adjective",
+    "meaning1": "مترابط",
+    "meaning2": "واضح ومنطقي",
+    "example": "Her explanation was coherent despite the complexity of the topic.",
+    "exampleAr": "كان شرحها مترابطاً رغم تعقيد الموضوع."
+  },
+  {
+    "word": "undermine",
+    "pos": "Verb",
+    "meaning1": "يقوض",
+    "meaning2": "يضعف تدريجياً",
+    "example": "Constant interruptions can undermine the effectiveness of a meeting.",
+    "exampleAr": "يمكن للمقاطعات المستمرة أن تقوض فعالية الاجتماع."
+  },
+  {
+    "word": "contemplate",
+    "pos": "Verb",
+    "meaning1": "يتأمل",
+    "meaning2": "يفكر بجدية في أمر",
+    "example": "The team is contemplating several alternatives before making a decision.",
+    "exampleAr": "يفكر الفريق بجدية في عدة بدائل قبل اتخاذ القرار."
+  },
+  {
+    "word": "plausible",
+    "pos": "Adjective",
+    "meaning1": "معقول",
+    "meaning2": "يبدو صحيحاً أو محتملاً",
+    "example": "The researcher offered a plausible explanation for the unexpected result.",
+    "exampleAr": "قدم الباحث تفسيراً معقولاً للنتيجة غير المتوقعة."
+  },
+  {
+    "word": "inevitable",
+    "pos": "Adjective",
+    "meaning1": "حتمي",
+    "meaning2": "لا يمكن تجنبه",
+    "example": "Some level of change is inevitable as technology evolves.",
+    "exampleAr": "بعض التغيير حتمي مع تطور التكنولوجيا."
+  },
+  {
+    "word": "substantiate",
+    "pos": "Verb",
+    "meaning1": "يثبت",
+    "meaning2": "يدعم بأدلة",
+    "example": "The journalist could not substantiate the claim with reliable evidence.",
+    "exampleAr": "لم يستطع الصحفي إثبات الادعاء بأدلة موثوقة."
+  },
+  {
+    "word": "convey",
+    "pos": "Verb",
+    "meaning1": "ينقل فكرة أو معنى",
+    "meaning2": "يوصل رسالة أو شعوراً",
+    "example": "The diagram clearly conveys how the network operates.",
+    "exampleAr": "يوضح الرسم بجلاء كيفية عمل الشبكة."
+  },
+  {
+    "word": "pervasive",
+    "pos": "Adjective",
+    "meaning1": "واسع الانتشار",
+    "meaning2": "موجود في أماكن كثيرة",
+    "example": "The pervasive use of smartphones has changed social interaction.",
+    "exampleAr": "غيّر الاستخدام الواسع للهواتف الذكية التفاعل الاجتماعي."
+  },
+  {
+    "word": "intricate",
+    "pos": "Adjective",
+    "meaning1": "معقد",
+    "meaning2": "يتكون من تفاصيل مترابطة كثيرة",
+    "example": "The application contains an intricate authentication mechanism.",
+    "exampleAr": "يحتوي التطبيق على آلية مصادقة معقدة."
+  },
+  {
+    "word": "robust",
+    "pos": "Adjective",
+    "meaning1": "قوي وموثوق",
+    "meaning2": "قادر على تحمل الظروف الصعبة",
+    "example": "We need a robust solution that can handle unexpected failures.",
+    "exampleAr": "نحتاج إلى حل قوي يستطيع التعامل مع الأعطال غير المتوقعة."
+  },
+  {
+    "word": "feasible",
+    "pos": "Adjective",
+    "meaning1": "قابل للتنفيذ",
+    "meaning2": "ممكن عملياً",
+    "example": "The engineers confirmed that the proposed design was technically feasible.",
+    "exampleAr": "أكد المهندسون أن التصميم المقترح قابل للتنفيذ تقنياً."
+  },
+  {
+    "word": "allocate",
+    "pos": "Verb",
+    "meaning1": "يخصص",
+    "meaning2": "يوزع الموارد لغرض معين",
+    "example": "The manager decided to allocate more resources to cybersecurity.",
+    "exampleAr": "قرر المدير تخصيص المزيد من الموارد للأمن السيبراني."
+  },
+  {
+    "word": "discrepancy",
+    "pos": "Noun",
+    "meaning1": "تباين",
+    "meaning2": "اختلاف غير متوقع بين شيئين",
+    "example": "The auditor noticed a discrepancy between the records and the actual figures.",
+    "exampleAr": "لاحظ المدقق اختلافاً بين السجلات والأرقام الفعلية."
+  },
+  {
+    "word": "consecutive",
+    "pos": "Adjective",
+    "meaning1": "متتالٍ",
+    "meaning2": "يأتي واحداً بعد الآخر",
+    "example": "He completed the course for five consecutive weeks.",
+    "exampleAr": "أكمل الدورة لمدة خمسة أسابيع متتالية."
+  },
+  {
+    "word": "enhance",
+    "pos": "Verb",
+    "meaning1": "يحسن",
+    "meaning2": "يزيد الجودة أو الفعالية",
+    "example": "The update significantly enhanced the application's performance.",
+    "exampleAr": "حسّن التحديث أداء التطبيق بشكل ملحوظ."
+  },
+  {
+    "word": "retain",
+    "pos": "Verb",
+    "meaning1": "يحتفظ",
+    "meaning2": "يبقي شيئاً في الذاكرة أو الملكية",
+    "example": "The application allows users to retain their preferences locally.",
+    "exampleAr": "يسمح التطبيق للمستخدمين بالاحتفاظ بتفضيلاتهم محلياً."
+  },
+  {
+    "word": "derive",
+    "pos": "Verb",
+    "meaning1": "يستمد",
+    "meaning2": "يستنتج من مصدر",
+    "example": "The algorithm derives useful information from the collected data.",
+    "exampleAr": "تستخلص الخوارزمية معلومات مفيدة من البيانات المجمعة."
+  },
+  {
+    "word": "intrinsic",
+    "pos": "Adjective",
+    "meaning1": "جوهري",
+    "meaning2": "متأصل في طبيعة الشيء",
+    "example": "Curiosity is an intrinsic part of effective learning.",
+    "exampleAr": "الفضول جزء جوهري من التعلم الفعال."
+  },
+  {
+    "word": "explicit",
+    "pos": "Adjective",
+    "meaning1": "صريح",
+    "meaning2": "واضح ومحدد دون غموض",
+    "example": "The policy contains explicit rules regarding password security.",
+    "exampleAr": "تتضمن السياسة قواعد صريحة بشأن أمن كلمات المرور."
+  },
+  {
+    "word": "implicit",
+    "pos": "Adjective",
+    "meaning1": "ضمني",
+    "meaning2": "مفهوم دون أن يقال مباشرة",
+    "example": "The agreement contained an implicit expectation of cooperation.",
+    "exampleAr": "تضمن الاتفاق توقعاً ضمنياً بالتعاون."
+  },
+  {
+    "word": "arbitrary",
+    "pos": "Adjective",
+    "meaning1": "اعتباطي",
+    "meaning2": "يتم اختياره دون سبب واضح",
+    "example": "The restriction seemed arbitrary and difficult to justify.",
+    "exampleAr": "بدا القيد اعتباطياً ومن الصعب تبريره."
+  },
+  {
+    "word": "constrain",
+    "pos": "Verb",
+    "meaning1": "يقيد",
+    "meaning2": "يحد من الحرية أو الإمكانيات",
+    "example": "Limited memory can constrain the performance of the application.",
+    "exampleAr": "يمكن للذاكرة المحدودة أن تقيد أداء التطبيق."
+  },
+  {
+    "word": "profound",
+    "pos": "Adjective",
+    "meaning1": "عميق",
+    "meaning2": "شديد التأثير",
+    "example": "The discovery had a profound impact on modern medicine.",
+    "exampleAr": "كان للاكتشاف تأثير عميق على الطب الحديث."
+  },
+  {
+    "word": "versatile",
+    "pos": "Adjective",
+    "meaning1": "متعدد الاستخدامات",
+    "meaning2": "قادر على أداء أدوار مختلفة",
+    "example": "JavaScript is a versatile language used for both frontend and backend development.",
+    "exampleAr": "JavaScript لغة متعددة الاستخدامات تُستخدم في تطوير الواجهات والخلفيات."
+  },
+  {
+    "word": "deteriorate",
+    "pos": "Verb",
+    "meaning1": "يتدهور",
+    "meaning2": "يصبح أسوأ تدريجياً",
+    "example": "The system's performance began to deteriorate after several hours.",
+    "exampleAr": "بدأ أداء النظام في التدهور بعد عدة ساعات."
+  },
+  {
+    "word": "inefficient",
+    "pos": "Adjective",
+    "meaning1": "غير فعال",
+    "meaning2": "يهدر الوقت أو الموارد",
+    "example": "The old algorithm was inefficient when processing large datasets.",
+    "exampleAr": "كانت الخوارزمية القديمة غير فعالة عند معالجة مجموعات بيانات كبيرة."
+  },
+  {
+    "word": "meticulous",
+    "pos": "Adjective",
+    "meaning1": "دقيق جداً",
+    "meaning2": "يهتم بأصغر التفاصيل",
+    "example": "The developer was meticulous when reviewing the security configuration.",
+    "exampleAr": "كان المطور دقيقاً جداً عند مراجعة إعدادات الأمان."
+  },
+  {
+    "word": "noteworthy",
+    "pos": "Adjective",
+    "meaning1": "جدير بالملاحظة",
+    "meaning2": "مهم بشكل يستحق الاهتمام",
+    "example": "The latest release contains several noteworthy improvements.",
+    "exampleAr": "يتضمن الإصدار الأخير عدة تحسينات جديرة بالملاحظة."
+  },
+  {
+    "word": "subsequent",
+    "pos": "Adjective",
+    "meaning1": "لاحق",
+    "meaning2": "يأتي بعد حدث سابق",
+    "example": "The subsequent investigation revealed several configuration errors.",
+    "exampleAr": "كشفت التحقيقات اللاحقة عن عدة أخطاء في الإعدادات."
+  },
+  {
+    "word": "conventional",
+    "pos": "Adjective",
+    "meaning1": "تقليدي",
+    "meaning2": "متبع وفق الأساليب المعتادة",
+    "example": "The company abandoned its conventional approach to software testing.",
+    "exampleAr": "تخلت الشركة عن أسلوبها التقليدي في اختبار البرمجيات."
+  },
+  {
+    "word": "counterpart",
+    "pos": "Noun",
+    "meaning1": "نظير",
+    "meaning2": "شخص أو شيء يقابله في وظيفة أو دور",
+    "example": "The developer discussed the issue with his counterpart on the security team.",
+    "exampleAr": "ناقش المطور المشكلة مع نظيره في فريق الأمن."
+  },
+  {
+    "word": "inherent",
+    "pos": "Adjective",
+    "meaning1": "متأصل",
+    "meaning2": "جزء طبيعي من طبيعة الشيء",
+    "example": "Every complex system has inherent limitations.",
+    "exampleAr": "كل نظام معقد لديه قيود متأصلة."
+  },
+  {
+    "word": "adequate",
+    "pos": "Adjective",
+    "meaning1": "كافٍ",
+    "meaning2": "مناسب للغرض",
+    "example": "The server has adequate capacity for the current number of users.",
+    "exampleAr": "يمتلك الخادم سعة كافية للعدد الحالي من المستخدمين."
+  },
+  {
+    "word": "sustain",
+    "pos": "Verb",
+    "meaning1": "يحافظ على",
+    "meaning2": "يدعم استمرار شيء",
+    "example": "The infrastructure must sustain a large number of simultaneous requests.",
+    "exampleAr": "يجب أن تدعم البنية التحتية عدداً كبيراً من الطلبات المتزامنة."
+  },
+  {
+    "word": "anticipate",
+    "pos": "Verb",
+    "meaning1": "يتوقع",
+    "meaning2": "يستعد لشيء قبل حدوثه",
+    "example": "Developers should anticipate possible failures before deploying the system.",
+    "exampleAr": "ينبغي للمطورين توقع الأعطال المحتملة قبل نشر النظام."
+  },
+  {
+    "word": "coincide",
+    "pos": "Verb",
+    "meaning1": "يتزامن",
+    "meaning2": "يتطابق أو يحدث في الوقت نفسه",
+    "example": "The outage happened to coincide with a major software update.",
+    "exampleAr": "حدث الانقطاع بالتزامن مع تحديث برمجي رئيسي."
+  },
+  {
+    "word": "predominantly",
+    "pos": "Adverb",
+    "meaning1": "في الغالب",
+    "meaning2": "بشكل أساسي",
+    "example": "The application is predominantly used by experienced developers.",
+    "exampleAr": "يُستخدم التطبيق في الغالب من قبل مطورين ذوي خبرة."
+  },
+  {
+    "word": "concurrently",
+    "pos": "Adverb",
+    "meaning1": "بالتزامن",
+    "meaning2": "في الوقت نفسه",
+    "example": "Several requests can be processed concurrently by the server.",
+    "exampleAr": "يمكن للخادم معالجة عدة طلبات في الوقت نفسه."
+  },
+  {
+    "word": "accordingly",
+    "pos": "Adverb",
+    "meaning1": "وفقاً لذلك",
+    "meaning2": "بناءً على ما سبق",
+    "example": "The requirements changed, and the development plan was adjusted accordingly.",
+    "exampleAr": "تغيرت المتطلبات وتم تعديل خطة التطوير وفقاً لذلك."
+  },
+  {
+    "word": "nevertheless",
+    "pos": "Adverb",
+    "meaning1": "مع ذلك",
+    "meaning2": "رغم ذلك",
+    "example": "The task was difficult; nevertheless, the team completed it on time.",
+    "exampleAr": "كانت المهمة صعبة، ومع ذلك أكملها الفريق في الوقت المحدد."
+  },
+  {
+    "word": "substantially",
+    "pos": "Adverb",
+    "meaning1": "بشكل كبير",
+    "meaning2": "إلى حد ملحوظ",
+    "example": "The update substantially reduced the application's loading time.",
+    "exampleAr": "قلل التحديث وقت تحميل التطبيق بشكل كبير."
+  },
+  {
+    "word": "predominant",
+    "pos": "Adjective",
+    "meaning1": "السائد",
+    "meaning2": "الأكثر انتشاراً أو تأثيراً",
+    "example": "Security remains the predominant concern for the organization.",
+    "exampleAr": "يبقى الأمن هو الاهتمام السائد لدى المؤسسة."
+  },
+  {
+    "word": "viable",
+    "pos": "Adjective",
+    "meaning1": "قابل للاستمرار",
+    "meaning2": "قابل للتطبيق عملياً",
+    "example": "The team is searching for a viable alternative to the current architecture.",
+    "exampleAr": "يبحث الفريق عن بديل قابل للتطبيق للبنية الحالية."
+  }
+  ,
+  {
+    "word": "obsolete",
+    "pos": "Adjective",
+    "meaning1": "قديم وغير مستخدم",
+    "meaning2": "متجاوز تقنياً",
+    "example": "The company replaced the obsolete authentication system.",
+    "exampleAr": "استبدلت الشركة نظام المصادقة المتجاوز تقنياً."
+  },
+  {
+    "word": "deviate",
+    "pos": "Verb",
+    "meaning1": "ينحرف",
+    "meaning2": "يبتعد عن مسار أو معيار",
+    "example": "The implementation should not deviate from the documented requirements.",
+    "exampleAr": "يجب ألا ينحرف التنفيذ عن المتطلبات الموثقة."
+  },
+  {
+    "word": "facilitate",
+    "pos": "Verb",
+    "meaning1": "يسهّل",
+    "meaning2": "يجعل عملية ما أكثر سهولة",
+    "example": "The new interface facilitates communication between developers and users.",
+    "exampleAr": "تسهل الواجهة الجديدة التواصل بين المطورين والمستخدمين."
+  },
+  {
+    "word": "hinder",
+    "pos": "Verb",
+    "meaning1": "يعيق",
+    "meaning2": "يجعل التقدم أكثر صعوبة",
+    "example": "Poor documentation can hinder the maintenance of a project.",
+    "exampleAr": "يمكن للتوثيق السيئ أن يعيق صيانة المشروع."
+  },
+  {
+    "word": "foster",
+    "pos": "Verb",
+    "meaning1": "يعزز",
+    "meaning2": "يشجع نمو شيء",
+    "example": "The program aims to foster creativity among young developers.",
+    "exampleAr": "يهدف البرنامج إلى تعزيز الإبداع لدى المطورين الشباب."
+  },
+  {
+    "word": "elaborate",
+    "pos": "Adjective",
+    "meaning1": "مفصل",
+    "meaning2": "معقد وغني بالتفاصيل",
+    "example": "The researcher provided an elaborate explanation of the methodology.",
+    "exampleAr": "قدم الباحث شرحاً مفصلاً للمنهجية."
+  },
+  {
+    "word": "elaborate",
+    "pos": "Verb",
+    "meaning1": "يفصل في الشرح",
+    "meaning2": "يوضح بمزيد من التفاصيل",
+    "example": "Could you elaborate on the security implications of this change?",
+    "exampleAr": "هل يمكنك التفصيل أكثر في الآثار الأمنية لهذا التغيير؟"
+  },
+  {
+    "word": "discrete",
+    "pos": "Adjective",
+    "meaning1": "منفصل",
+    "meaning2": "متميز عن غيره",
+    "example": "The system is divided into several discrete components.",
+    "exampleAr": "ينقسم النظام إلى عدة مكونات منفصلة."
+  },
+  {
+    "word": "contemporary",
+    "pos": "Adjective",
+    "meaning1": "معاصر",
+    "meaning2": "ينتمي إلى الوقت الحالي",
+    "example": "The course focuses on contemporary approaches to web security.",
+    "exampleAr": "تركز الدورة على الأساليب المعاصرة لأمن الويب."
+  },
+  {
+    "word": "comprehensive",
+    "pos": "Adjective",
+    "meaning1": "شامل",
+    "meaning2": "يغطي جوانب كثيرة",
+    "example": "The audit provided a comprehensive assessment of the network.",
+    "exampleAr": "قدم التدقيق تقييماً شاملاً للشبكة."
+  },
+  {
+    "word": "consistent",
+    "pos": "Adjective",
+    "meaning1": "متسق",
+    "meaning2": "ثابت وغير متناقض",
+    "example": "The results remained consistent across multiple tests.",
+    "exampleAr": "ظلت النتائج متسقة عبر اختبارات متعددة."
+  },
+  {
+    "word": "inconsistent",
+    "pos": "Adjective",
+    "meaning1": "غير متسق",
+    "meaning2": "متناقض أو غير ثابت",
+    "example": "The logs contain inconsistent timestamps.",
+    "exampleAr": "تحتوي السجلات على طوابع زمنية غير متسقة."
+  },
+  {
+    "word": "conceivably",
+    "pos": "Adverb",
+    "meaning1": "من الممكن تصوراً",
+    "meaning2": "بشكل محتمل",
+    "example": "The vulnerability could conceivably affect older versions of the software.",
+    "exampleAr": "من المحتمل أن تؤثر الثغرة في الإصدارات الأقدم من البرنامج."
+  },
+  {
+    "word": "consequently",
+    "pos": "Adverb",
+    "meaning1": "وبالتالي",
+    "meaning2": "نتيجة لذلك",
+    "example": "The server lacked sufficient memory and consequently became unstable.",
+    "exampleAr": "كان الخادم يفتقر إلى ذاكرة كافية وبالتالي أصبح غير مستقر."
+  },
+  {
+    "word": "notwithstanding",
+    "pos": "Preposition",
+    "meaning1": "على الرغم من",
+    "meaning2": "بغض النظر عن",
+    "example": "Notwithstanding the limitations, the solution remains useful.",
+    "exampleAr": "على الرغم من القيود، يظل الحل مفيداً."
+  },
+  {
+    "word": "whereas",
+    "pos": "Conjunction",
+    "meaning1": "بينما",
+    "meaning2": "في حين أن",
+    "example": "The first method is simple, whereas the second is more flexible.",
+    "exampleAr": "الطريقة الأولى بسيطة، بينما الثانية أكثر مرونة."
+  },
+  {
+    "word": "albeit",
+    "pos": "Conjunction",
+    "meaning1": "مع أن",
+    "meaning2": "رغم أن",
+    "example": "The solution is effective, albeit somewhat expensive.",
+    "exampleAr": "الحل فعال، رغم أنه مكلف إلى حد ما."
+  },
+  {
+    "word": "regardless",
+    "pos": "Adverb",
+    "meaning1": "بغض النظر",
+    "meaning2": "دون الاهتمام بالعامل المذكور",
+    "example": "The system should remain secure regardless of the user's device.",
+    "exampleAr": "ينبغي أن يظل النظام آمناً بغض النظر عن جهاز المستخدم."
+  },
+  {
+    "word": "respectively",
+    "pos": "Adverb",
+    "meaning1": "على التوالي",
+    "meaning2": "بالترتيب المذكور",
+    "example": "The two servers use 16GB and 32GB of RAM, respectively.",
+    "exampleAr": "يستخدم الخادمان 16 و32 غيغابايت من الذاكرة على التوالي."
+  },
+  {
+    "word": "approximately",
+    "pos": "Adverb",
+    "meaning1": "تقريباً",
+    "meaning2": "بشكل غير دقيق تماماً",
+    "example": "The process takes approximately ten seconds to complete.",
+    "exampleAr": "تستغرق العملية حوالي عشر ثوانٍ حتى تكتمل."
+  },
+  {
+    "word": "conventional",
+    "pos": "Adjective",
+    "meaning1": "مألوف وتقليدي",
+    "meaning2": "متوافق مع الممارسة المعتادة",
+    "example": "They rejected the conventional method in favor of automation.",
+    "exampleAr": "رفضوا الطريقة التقليدية لصالح الأتمتة."
+  },
+  {
+    "word": "comply",
+    "pos": "Verb",
+    "meaning1": "يمتثل",
+    "meaning2": "يلتزم بقاعدة أو طلب",
+    "example": "All applications must comply with the organization's security policy.",
+    "exampleAr": "يجب أن تمتثل جميع التطبيقات لسياسة الأمن الخاصة بالمؤسسة."
+  },
+  {
+    "word": "enforce",
+    "pos": "Verb",
+    "meaning1": "يفرض",
+    "meaning2": "يضمن الالتزام بقاعدة",
+    "example": "The server can enforce strong password requirements.",
+    "exampleAr": "يمكن للخادم فرض متطلبات قوية لكلمات المرور."
+  },
+  {
+    "word": "breach",
+    "pos": "Noun",
+    "meaning1": "اختراق",
+    "meaning2": "خرق لقاعدة أو اتفاق",
+    "example": "The company reported a serious security breach.",
+    "exampleAr": "أبلغت الشركة عن اختراق أمني خطير."
+  },
+  {
+    "word": "vulnerability",
+    "pos": "Noun",
+    "meaning1": "ثغرة",
+    "meaning2": "نقطة ضعف قابلة للاستغلال",
+    "example": "The researchers discovered a critical vulnerability in the application.",
+    "exampleAr": "اكتشف الباحثون ثغرة خطيرة في التطبيق."
+  },
+  {
+    "word": "exploit",
+    "pos": "Verb",
+    "meaning1": "يستغل",
+    "meaning2": "يستفيد من نقطة ضعف",
+    "example": "Attackers attempted to exploit the vulnerable endpoint.",
+    "exampleAr": "حاول المهاجمون استغلال نقطة النهاية الضعيفة."
+  },
+  {
+    "word": "exposure",
+    "pos": "Noun",
+    "meaning1": "تعرض",
+    "meaning2": "كشف شيء للخطر أو الجمهور",
+    "example": "The misconfiguration resulted in the exposure of sensitive information.",
+    "exampleAr": "أدى الإعداد الخاطئ إلى كشف معلومات حساسة."
+  },
+  {
+    "word": "disclose",
+    "pos": "Verb",
+    "meaning1": "يفصح عن",
+    "meaning2": "يكشف معلومات",
+    "example": "The company refused to disclose the details of the incident.",
+    "exampleAr": "رفضت الشركة الإفصاح عن تفاصيل الحادث."
+  },
+  {
+    "word": "infer",
+    "pos": "Verb",
+    "meaning1": "يستنتج",
+    "meaning2": "يستدل على شيء من الأدلة",
+    "example": "Researchers can infer the attacker's behavior from the logs.",
+    "exampleAr": "يمكن للباحثين استنتاج سلوك المهاجم من السجلات."
+  },
+  {
+    "word": "deduce",
+    "pos": "Verb",
+    "meaning1": "يستنبط",
+    "meaning2": "يصل إلى نتيجة منطقية",
+    "example": "From the available evidence, the analyst could deduce what had happened.",
+    "exampleAr": "من الأدلة المتاحة استطاع المحلل استنباط ما حدث."
+  },
+  {
+    "word": "distort",
+    "pos": "Verb",
+    "meaning1": "يشوه",
+    "meaning2": "يغير المعنى أو الشكل",
+    "example": "Poor compression can distort the quality of the image.",
+    "exampleAr": "يمكن للضغط السيئ أن يشوه جودة الصورة."
+  },
+  {
+    "word": "integrity",
+    "pos": "Noun",
+    "meaning1": "سلامة",
+    "meaning2": "نزاهة أو موثوقية البيانات",
+    "example": "Encryption alone does not guarantee data integrity.",
+    "exampleAr": "التشفير وحده لا يضمن سلامة البيانات."
+  },
+  {
+    "word": "confidential",
+    "pos": "Adjective",
+    "meaning1": "سري",
+    "meaning2": "مخصص لأشخاص محددين",
+    "example": "Employees must protect confidential customer information.",
+    "exampleAr": "يجب على الموظفين حماية معلومات العملاء السرية."
+  },
+  {
+    "word": "mandatory",
+    "pos": "Adjective",
+    "meaning1": "إلزامي",
+    "meaning2": "مطلوب ولا يمكن اختياره",
+    "example": "Two-factor authentication is mandatory for administrators.",
+    "exampleAr": "المصادقة الثنائية إلزامية للمسؤولين."
+  },
+  {
+    "word": "persistent",
+    "pos": "Adjective",
+    "meaning1": "مستمر",
+    "meaning2": "لا يختفي بسهولة",
+    "example": "The malware created a persistent mechanism for accessing the system.",
+    "exampleAr": "أنشأت البرمجية الخبيثة آلية مستمرة للوصول إلى النظام."
+  },
+  {
+    "word": "transient",
+    "pos": "Adjective",
+    "meaning1": "مؤقت",
+    "meaning2": "قصير المدة",
+    "example": "The application stores transient data in memory.",
+    "exampleAr": "يخزن التطبيق البيانات المؤقتة في الذاكرة."
+  },
+  {
+    "word": "redundant",
+    "pos": "Adjective",
+    "meaning1": "زائد عن الحاجة",
+    "meaning2": "مكرر دون فائدة",
+    "example": "Several redundant functions were removed from the codebase.",
+    "exampleAr": "تم حذف عدة وظائف زائدة عن الحاجة من قاعدة الشيفرة."
+  },
+  {
+    "word": "scalable",
+    "pos": "Adjective",
+    "meaning1": "قابل للتوسع",
+    "meaning2": "يمكنه التعامل مع نمو الحمل",
+    "example": "The architecture must be scalable enough to support millions of users.",
+    "exampleAr": "يجب أن تكون البنية قابلة للتوسع بما يكفي لدعم ملايين المستخدمين."
+  },
+  {
+    "word": "modular",
+    "pos": "Adjective",
+    "meaning1": "مجزأ إلى وحدات",
+    "meaning2": "يعتمد على مكونات مستقلة",
+    "example": "A modular architecture makes large applications easier to maintain.",
+    "exampleAr": "تجعل البنية المعيارية التطبيقات الكبيرة أسهل في الصيانة."
+  },
+  {
+    "word": "deprecated",
+    "pos": "Adjective",
+    "meaning1": "مهجور برمجياً",
+    "meaning2": "لم يعد موصى باستخدامه",
+    "example": "This API has been deprecated and should be replaced.",
+    "exampleAr": "تم إهمال واجهة API هذه وينبغي استبدالها."
+  },
+  {
+    "word": "invoke",
+    "pos": "Verb",
+    "meaning1": "يستدعي",
+    "meaning2": "يطلب تنفيذ وظيفة",
+    "example": "The application invokes the API whenever the user submits a form.",
+    "exampleAr": "يستدعي التطبيق واجهة API كلما أرسل المستخدم نموذجاً."
+  },
+  {
+    "word": "retrieve",
+    "pos": "Verb",
+    "meaning1": "يسترجع",
+    "meaning2": "يحصل على بيانات محفوظة",
+    "example": "The application retrieves the user's settings from local storage.",
+    "exampleAr": "يسترجع التطبيق إعدادات المستخدم من التخزين المحلي."
+  },
+  {
+    "word": "persist",
+    "pos": "Verb",
+    "meaning1": "يحفظ بشكل دائم",
+    "meaning2": "يستمر رغم إعادة التشغيل",
+    "example": "User preferences persist even after the browser is closed.",
+    "exampleAr": "تبقى تفضيلات المستخدم محفوظة حتى بعد إغلاق المتصفح."
+  },
+  {
+    "word": "aggregate",
+    "pos": "Verb",
+    "meaning1": "يجمع",
+    "meaning2": "يدمج بيانات متعددة",
+    "example": "The dashboard aggregates statistics from several sources.",
+    "exampleAr": "تجمع لوحة التحكم الإحصاءات من عدة مصادر."
+  },
+  {
+    "word": "validate",
+    "pos": "Verb",
+    "meaning1": "يتحقق من صحة",
+    "meaning2": "يتأكد من استيفاء الشروط",
+    "example": "The server validates every request before processing it.",
+    "exampleAr": "يتحقق الخادم من صحة كل طلب قبل معالجته."
+  },
+  {
+    "word": "sanitize",
+    "pos": "Verb",
+    "meaning1": "ينظف البيانات",
+    "meaning2": "يزيل أو يمنع المدخلات الخطرة",
+    "example": "The application must sanitize user input before storing it.",
+    "exampleAr": "يجب على التطبيق تنظيف مدخلات المستخدم قبل تخزينها."
+  },
+  {
+    "word": "authorize",
+    "pos": "Verb",
+    "meaning1": "يصرح",
+    "meaning2": "يسمح بالوصول بعد التحقق",
+    "example": "The server authorizes the request after authentication succeeds.",
+    "exampleAr": "يصرح الخادم بالطلب بعد نجاح المصادقة."
+  },
+  {
+    "word": "authenticate",
+    "pos": "Verb",
+    "meaning1": "يصادق",
+    "meaning2": "يتحقق من هوية المستخدم",
+    "example": "Users must authenticate before accessing private resources.",
+    "exampleAr": "يجب على المستخدمين إثبات هويتهم قبل الوصول إلى الموارد الخاصة."
+  },
+  {
+    "word": "reconcile",
+    "pos": "Verb",
+    "meaning1": "يوفق بين",
+    "meaning2": "يحل الاختلاف بين معلومات",
+    "example": "The accountant reconciled the two sets of financial records.",
+    "exampleAr": "وفّق المحاسب بين مجموعتي السجلات المالية."
+  },
+  {
+    "word": "amend",
+    "pos": "Verb",
+    "meaning1": "يعدل",
+    "meaning2": "يجري تغييراً رسمياً",
+    "example": "The team decided to amend the original specification.",
+    "exampleAr": "قرر الفريق تعديل المواصفات الأصلية."
+  },
+  {
+    "word": "retain",
+    "pos": "Verb",
+    "meaning1": "يحتفظ بـ",
+    "meaning2": "يبقي شيئاً بدلاً من التخلص منه",
+    "example": "The browser may retain certain preferences locally.",
+    "exampleAr": "قد يحتفظ المتصفح ببعض التفضيلات محلياً."
+  },
+  {
+    "word": "jeopardize",
+    "pos": "Verb",
+    "meaning1": "يعرض للخطر",
+    "meaning2": "يهدد نتيجة أو وضعاً",
+    "example": "Ignoring security warnings could jeopardize the entire project.",
+    "exampleAr": "قد يؤدي تجاهل تحذيرات الأمان إلى تعريض المشروع بأكمله للخطر."
+  },
+  {
+    "word": "prohibit",
+    "pos": "Verb",
+    "meaning1": "يحظر",
+    "meaning2": "يمنع رسمياً",
+    "example": "The policy prohibits employees from sharing their credentials.",
+    "exampleAr": "تحظر السياسة على الموظفين مشاركة بيانات اعتمادهم."
+  },
+  {
+    "word": "scrutiny",
+    "pos": "Noun",
+    "meaning1": "تدقيق",
+    "meaning2": "فحص دقيق",
+    "example": "The new system came under intense scrutiny after the incident.",
+    "exampleAr": "خضع النظام الجديد لتدقيق مكثف بعد الحادث."
+  },
+  {
+    "word": "criterion",
+    "pos": "Noun",
+    "meaning1": "معيار",
+    "meaning2": "شرط يستخدم للحكم أو الاختيار",
+    "example": "Security is an important criterion when selecting a framework.",
+    "exampleAr": "الأمن معيار مهم عند اختيار إطار العمل."
+  },
+  {
+    "word": "constraint",
+    "pos": "Noun",
+    "meaning1": "قيد",
+    "meaning2": "عامل يحد من الخيارات",
+    "example": "Memory is a major constraint on this machine.",
+    "exampleAr": "الذاكرة قيد رئيسي على هذا الجهاز."
+  },
+  {
+    "word": "insight",
+    "pos": "Noun",
+    "meaning1": "رؤية عميقة",
+    "meaning2": "فهم مهم لمشكلة أو موضوع",
+    "example": "The analysis provided valuable insight into user behavior.",
+    "exampleAr": "قدم التحليل فهماً عميقاً قيماً لسلوك المستخدم."
+  },
+  {
+    "word": "drawback",
+    "pos": "Noun",
+    "meaning1": "عيب",
+    "meaning2": "جانب سلبي",
+    "example": "The main drawback of the solution is its complexity.",
+    "exampleAr": "العيب الرئيسي في الحل هو تعقيده."
+  },
+  {
+    "word": "trade-off",
+    "pos": "Noun",
+    "meaning1": "مقايضة",
+    "meaning2": "التخلي عن ميزة للحصول على أخرى",
+    "example": "There is always a trade-off between performance and simplicity.",
+    "exampleAr": "هناك دائماً مقايضة بين الأداء والبساطة."
+  },
+  {
+    "word": "nuance",
+    "pos": "Noun",
+    "meaning1": "فارق دقيق",
+    "meaning2": "تفصيل صغير يغير المعنى",
+    "example": "Understanding the nuance of the requirement prevented a costly mistake.",
+    "exampleAr": "ساعد فهم الفارق الدقيق في المتطلب على منع خطأ مكلف."
+  },
+  {
+    "word": "threshold",
+    "pos": "Noun",
+    "meaning1": "عتبة",
+    "meaning2": "حد يبدأ عنده تأثير معين",
+    "example": "The system sends an alert when CPU usage exceeds the threshold.",
+    "exampleAr": "يرسل النظام تنبيهاً عندما يتجاوز استخدام المعالج العتبة المحددة."
+  },
+  {
+    "word": "paradigm",
+    "pos": "Noun",
+    "meaning1": "نموذج فكري",
+    "meaning2": "أسلوب أو إطار عام للتفكير",
+    "example": "Object-oriented programming represents a different programming paradigm.",
+    "exampleAr": "تمثل البرمجة كائنية التوجه نموذجاً مختلفاً في البرمجة."
+  },
+  {
+    "word": "proficiency",
+    "pos": "Noun",
+    "meaning1": "إتقان",
+    "meaning2": "مستوى عالٍ من المهارة",
+    "example": "Regular practice is essential for developing proficiency in English.",
+    "exampleAr": "الممارسة المنتظمة ضرورية لتطوير إتقان اللغة الإنجليزية."
+  },
+  {
+    "word": "counterproductive",
+    "pos": "Adjective",
+    "meaning1": "عكسي النتيجة",
+    "meaning2": "يؤدي إلى نتيجة مخالفة للهدف",
+    "example": "Skipping revision may be counterproductive when learning vocabulary.",
+    "exampleAr": "قد يكون تخطي المراجعة عكسياً للنتيجة عند تعلم المفردات."
+  },
+  {
+    "word": "deliberately",
+    "pos": "Adverb",
+    "meaning1": "عن قصد",
+    "meaning2": "بعد تفكير متعمد",
+    "example": "The developer deliberately avoided unnecessary dependencies.",
+    "exampleAr": "تجنب المطور عن قصد الاعتمادات غير الضرورية."
+  },
+  {
+    "word": "subsequently",
+    "pos": "Adverb",
+    "meaning1": "لاحقاً",
+    "meaning2": "بعد ذلك",
+    "example": "The vulnerability was subsequently fixed by the development team.",
+    "exampleAr": "تم لاحقاً إصلاح الثغرة من قبل فريق التطوير."
+  },
+  {
+    "word": "arguably",
+    "pos": "Adverb",
+    "meaning1": "يمكن القول",
+    "meaning2": "وفق حجة قابلة للنقاش",
+    "example": "This is arguably one of the most important concepts in web security.",
+    "exampleAr": "يمكن القول إن هذا أحد أهم المفاهيم في أمن الويب."
+  },
+  {
+    "word": "ultimately",
+    "pos": "Adverb",
+    "meaning1": "في نهاية المطاف",
+    "meaning2": "بعد كل شيء أو نتائج الأحداث",
+    "example": "The quality of the final product ultimately depends on careful testing.",
+    "exampleAr": "تعتمد جودة المنتج النهائي في نهاية المطاف على الاختبار الدقيق."
+  },
+  {
+    "word": "predicament",
+    "pos": "Noun",
+    "meaning1": "مأزق",
+    "meaning2": "وضع صعب يحتاج إلى حل",
+    "example": "The developer found himself in a difficult predicament after the deployment failed.",
+    "exampleAr": "وجد المطور نفسه في مأزق صعب بعد فشل النشر."
+  },
+  {
+    "word": "provisional",
+    "pos": "Adjective",
+    "meaning1": "مؤقت",
+    "meaning2": "غير نهائي",
+    "example": "The team reached a provisional agreement while waiting for further evidence.",
+    "exampleAr": "توصل الفريق إلى اتفاق مؤقت أثناء انتظار المزيد من الأدلة."
+  },
+  {
+    "word": "scrupulous",
+    "pos": "Adjective",
+    "meaning1": "شديد الدقة",
+    "meaning2": "ملتزم بالمبادئ والتفاصيل",
+    "example": "The researcher was scrupulous about documenting every experiment.",
+    "exampleAr": "كان الباحث شديد الدقة في توثيق كل تجربة."
+  }
+]

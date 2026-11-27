@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <title>LexiMaster — Advanced English Vocabulary</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="app">
+
+<!-- ========================= SIDEBAR ========================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">L</div>
+        <div>
+            <div class="logo-title">LexiMaster</div>
+            <div class="logo-sub">Advanced Vocabulary</div>
+        </div>
+    </div>
+
+    <nav class="nav">
+
+        <button class="nav-btn active" data-page="dashboard">
+            <span class="nav-icon">⌂</span>
+            <span>لوحة التحكم</span>
+        </button>
+
+        <button class="nav-btn" data-page="study">
+            <span class="nav-icon">◈</span>
+            <span>جلسة المراجعة</span>
+        </button>
+
+        <button class="nav-btn" data-page="library">
+            <span class="nav-icon">▤</span>
+            <span>مكتبة الكلمات</span>
+        </button>
+
+        <button class="nav-btn" data-page="settings">
+            <span class="nav-icon">⚙</span>
+            <span>الإعدادات والبيانات</span>
+        </button>
+
+    </nav>
+
+</aside>
+
+<!-- ========================= MAIN ========================= -->
+
+<main class="main">
+
+<header class="topbar">
+
+    <div style="display:flex;align-items:center;gap:12px">
+
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+
+        <div>
+            <div class="top-title" id="pageTitle">لوحة التحكم</div>
+            <div class="top-sub">تعلم المفردات بالتكرار المتباعد والاسترجاع النشط</div>
+        </div>
+
+    </div>
+
+    <button class="btn btn-primary" id="quickAdd">
+        ＋ إضافة كلمة
+    </button>
+
+</header>
+
+<div class="container">
+
+<!-- ========================= DASHBOARD ========================= -->
+
+<section class="page active" id="dashboard">
+
+    <div class="hero">
+
+        <h1>وسّع حصيلتك الإنجليزية.</h1>
+
+        <p>
+            نظام محلي متكامل لتعلّم الكلمات من المستوى المتوسط إلى المتقدم.
+            راجع الكلمات المستحقة، اختبر ذاكرتك، ثم دع النظام يحدد موعد المراجعة القادمة تلقائياً.
+        </p>
+
+        <div class="card-actions" style="justify-content:flex-start;margin-top:22px">
+
+            <button class="btn btn-primary" id="startStudy">
+                ▶ ابدأ المراجعة
+            </button>
+
+            <button class="btn btn-blue" id="dashboardAdd">
+                ＋ أضف كلمة
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="grid stats-grid">
+
+        <div class="stat">
+            <div class="stat-label">إجمالي البطاقات</div>
+            <div class="stat-value" id="statTotal">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">مستحقة اليوم</div>
+            <div class="stat-value" id="statDue">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">تم إتقانها</div>
+            <div class="stat-value" id="statMastered">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">معدل التقدم</div>
+            <div class="stat-value" id="statProgress">0%</div>
+        </div>
+
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="grid" style="grid-template-columns:1.3fr .7fr">
+
+        <div class="panel">
+
+            <div class="section-title">
+                <div>
+                    <h2>مراجعات اليوم</h2>
+                    <p>الكلمات التي حان موعد مراجعتها</p>
+                </div>
+            </div>
+
+            <div class="today-list" id="todayList"></div>
+
+        </div>
+
+        <div class="panel">
+
+            <div class="section-title">
+                <div>
+                    <h2>نظام الجدولة</h2>
+                    <p>مواعيد المراجعة</p>
+                </div>
+            </div>
+
+            <div style="line-height:2;color:#aebbd1;font-size:13px">
+
+                <div>🔴 <strong>صعب</strong> — بعد يوم واحد</div>
+                <div>🟢 <strong>جيد</strong> — بعد 3 أيام</div>
+                <div>🔵 <strong>سهل جداً</strong> — بعد 5 أيام</div>
+
+                <hr style="border:0;border-top:1px solid var(--border);margin:17px 0">
+
+                <div>
+                    يتم تخزين جميع البيانات محلياً في المتصفح.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================= STUDY ========================= -->
+
+<section class="page" id="study">
+
+    <div class="study-layout">
+
+        <div class="progress-wrap">
+
+            <div class="progress-info">
+                <span id="studyProgressText">0 / 0</span>
+                <span id="studyDueText">0 مستحقة</span>
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar" id="studyProgressBar"></div>
+            </div>
+
+        </div>
+
+        <div id="studyCardContainer"></div>
+
+        <div class="session-note" id="sessionNote">
+            اقلب البطاقة أولاً ثم قيّم مدى سهولة تذكّر الكلمة.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================= LIBRARY ========================= -->
+
+<section class="page" id="library">
+
+    <div class="panel">
+
+        <div class="section-title">
+
+            <div>
+                <h2>مكتبة المفردات</h2>
+                <p>ابحث، عدّل أو احذف أي بطاقة</p>
+            </div>
+
+            <button class="btn btn-primary" id="libraryAdd">
+                ＋ بطاقة جديدة
+            </button>
+
+        </div>
+
+        <div class="toolbar">
+
+            <div class="search">
+                <input
+                    class="input"
+                    id="searchInput"
+                    placeholder="ابحث عن كلمة أو ترجمة..."
+                >
+            </div>
+
+            <select class="select" id="posFilter" style="max-width:190px">
+                <option value="all">كل الأنواع</option>
+                <option value="Verb">Verb</option>
+                <option value="Noun">Noun</option>
+                <option value="Adjective">Adjective</option>
+                <option value="Adverb">Adverb</option>
+                <option value="Preposition">Preposition</option>
+                <option value="Conjunction">Conjunction</option>
+                <option value="Phrase">Phrase</option>
+            </select>
+
+        </div>
+
+        <div class="library-grid" id="libraryGrid"></div>
+
+    </div>
+
+</section>
+
+<!-- ========================= SETTINGS ========================= -->
+
+<section class="page" id="settings">
+
+    <div class="settings-grid">
+
+        <div class="panel">
+
+            <div class="section-title">
+                <div>
+                    <h2>البيانات</h2>
+                    <p>إدارة قاعدة البيانات المحلية</p>
+                </div>
+            </div>
+
+            <div class="card-actions" style="justify-content:flex-start">
+
+                <button class="btn btn-blue" id="exportData">
+                    ⬇ تصدير البيانات
+                </button>
+
+                <button class="btn btn-green" id="importDataBtn">
+                    ⬆ استيراد البيانات
+                </button>
+
+                <input
+                    type="file"
+                    id="importData"
+                    accept=".json"
+                    style="display:none"
+                >
+
+            </div>
+
+        </div>
+
+        <div class="panel danger-zone">
+
+            <div class="section-title">
+                <div>
+                    <h2>منطقة الخطر</h2>
+                    <p>هذه العمليات لا يمكن التراجع عنها بسهولة</p>
+                </div>
+            </div>
+
+            <button class="btn btn-red" id="resetProgress">
+                إعادة ضبط التقدم
+            </button>
+
+            <button class="btn btn-red" id="restoreDefaults">
+                استعادة قاعدة الكلمات الأصلية
+            </button>
+
+        </div>
+
+    </div>
+
+    <div style="height:15px"></div>
+
+    <div class="panel">
+
+        <div class="section-title">
+            <div>
+                <h2>معلومات التطبيق</h2>
+                <p>LexiMaster Offline</p>
+            </div>
+        </div>
+
+        <div style="line-height:2;color:#9eabc0;font-size:13px">
+
+            <div>✓ LocalStorage</div>
+            <div>✓ Web Speech API</div>
+            <div>✓ Spaced Repetition</div>
+            <div>✓ Active Recall</div>
+            <div>✓ CRUD</div>
+            <div>✓ Offline-first</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+</main>
+</div>
+
+<!-- ========================= MODAL ========================= -->
+
+<div class="modal" id="wordModal">
+
+<div class="modal-box">
+
+    <div class="modal-header">
+
+        <h2 id="modalTitle">إضافة بطاقة جديدة</h2>
+
+        <button class="close" id="closeModal">×</button>
+
+    </div>
+
+    <form id="wordForm">
+
+        <input type="hidden" id="editId">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label class="form-label">الكلمة الإنجليزية</label>
+
+                <input
+                    class="input"
+                    id="word"
+                    required
+                    placeholder="مثال: mitigate"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">نوع الكلمة</label>
+
+                <select class="select" id="pos" required>
+
+                    <option value="Verb">Verb</option>
+                    <option value="Noun">Noun</option>
+                    <option value="Adjective">Adjective</option>
+                    <option value="Adverb">Adverb</option>
+                    <option value="Preposition">Preposition</option>
+                    <option value="Conjunction">Conjunction</option>
+                    <option value="Phrase">Phrase</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">المعنى الأول</label>
+
+                <input
+                    class="input"
+                    id="meaning1"
+                    required
+                    placeholder="المعنى الأول"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label class="form-label">المعنى الثاني</label>
+
+                <input
+                    class="input"
+                    id="meaning2"
+                    required
+                    placeholder="المعنى الثاني"
+                >
+
+            </div>
+
+            <div class="form-group full">
+
+                <label class="form-label">المثال باللغة الإنجليزية</label>
+
+                <textarea
+                    class="textarea"
+                    id="example"
+                    required
+                    placeholder="Write an English example..."
+                ></textarea>
+
+            </div>
+
+            <div class="form-group full">
+
+                <label class="form-label">ترجمة المثال بالعربية</label>
+
+                <textarea
+                    class="textarea"
+                    id="exampleAr"
+                    required
+                    placeholder="اكتب ترجمة المثال..."
+                ></textarea>
+
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button type="submit" class="btn btn-primary">
+                حفظ البطاقة
+            </button>
+
+            <button type="button" class="btn" id="cancelModal">
+                إلغاء
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="./app.js" defer></script>
+
+</body>
+</html>
